@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa-IR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انواع بیمه‌ها | آتیه سازان امید زندگی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-color: #0D47A1;
+            --primary-light: #1976D2;
+            --primary-dark: #0A2F6E;
+            --secondary-color: #FF8F00;
+            --text-color: #333333;
+            --bg-light: #F5F7FA;
+            --bg-white: #FFFFFF;
+            --border-color: #E0E0E0;
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.1);
+            --red-color: #d60000;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+            line-height: 1.7;
+            direction: rtl;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background-color: var(--primary-light); }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-soft);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-text { font-size: 1.2rem; font-weight: 700; color: var(--primary-color); }
+        .logo-text span { color: var(--secondary-color); }
+        .nav { display: flex; gap: 25px; }
+        .nav a { font-size: 0.95rem; color: var(--text-color); transition: color 0.2s; }
+        .nav a:hover { color: var(--primary-color); }
+
+        /* ===== PAGE TITLE ===== */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
+        .page-header p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        /* ===== MAIN GRID (Sidebar + Content) ===== */
+        .main-grid {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            margin-bottom: 60px;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+            position: sticky;
+            top: 100px;
+        }
+        .sidebar h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--text-color);
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(13, 71, 161, 0.08);
+            color: var(--primary-color);
+            padding-right: 16px;
+        }
+
+        /* ===== CONTENT AREA ===== */
+        .content-area { flex: 1; }
+        
+        .subcategory-section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .subcategory-section .section-desc {
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        /* گرید ۲ ستونه برای باکس‌ها */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* ===== INSURANCE BOXES ===== */
+        .insurance-card {
+            background: #ffffff;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            padding: 25px 15px 15px 15px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+        .insurance-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .top-badge {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background-color: #1e4270;
+            color: #fff;
+            padding: 6px 18px;
+            border-radius: 8px 8px 0 0;
+            font-weight: bold;
+            font-size: 0.85rem;
+            z-index: 10;
+        }
+
+        .card-header {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .title-text { font-size: 1rem; font-weight: bold; color: #000; }
+        .title-text span { color: var(--red-color); }
+
+        .price-large { font-size: 1.2rem; font-weight: bold; color: var(--red-color); direction: ltr; }
+
+        .desc-text { font-size: 0.85rem; color: #333; }
+        .desc-text span { color: var(--red-color); font-weight: bold; }
+
+        .price-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+        .price-annual { font-size: 0.95rem; color: #555; direction: ltr; }
+        .price-annual span { font-weight: bold; color: #000; }
+        .buy-btn {
+            background-color: #1e4270;
+            color: #fff;
+            border: none;
+            padding: 6px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .buy-btn:hover { background-color: #15324f; }
+
+        /* Toggle Button */
+        .details-toggle-container {
+            text-align: center;
+            margin-top: 15px;
+            position: relative;
+        }
+        .details-toggle-container::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #eeeeee;
+            z-index: 0;
+        }
+        .details-toggle-btn {
+            position: relative;
+            z-index: 1;
+            background: #fff;
+            border: 1px solid #9ab4d4;
+            color: #1e4270;
+            padding: 4px 15px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .details-toggle-btn:hover {
+            background: #f0f5ff;
+        }
+
+        /* Details (Hidden initially) */
+        .card-details {
+            display: none;
+            margin-top: 20px;
+            border-top: 1px solid #eeeeee;
+            padding-top: 15px;
+        }
+
+        .section-title { font-size: 1rem; font-weight: bold; text-align: right; margin-bottom: 10px; color: #000; }
+        .risks-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 20px; }
+        .risk-item { text-align: right; font-size: 0.85rem; color: #333; position: relative; padding-right: 15px; }
+        .risk-item::before { content: "•"; color: #000; position: absolute; right: 0; top: 0; font-weight: bold; }
+        .risk-item span { color: var(--red-color); }
+
+        .other-covers { display: flex; flex-direction: column; gap: 8px; margin-top: 15px; }
+        .cover-item { display: flex; justify-content: space-between; align-items: center; text-align: right; font-size: 0.85rem; border-bottom: 1px dashed #eee; padding-bottom: 5px; }
+        .cover-item .cover-price { color: var(--red-color); font-weight: bold; min-width: 70px; text-align: left; direction: ltr; }
+        .cover-item .cover-text { color: #333; position: relative; padding-right: 15px; flex: 1;}
+        .cover-item .cover-text::before { content: "•"; color: #000; position: absolute; right: 0; top: 0; font-weight: bold; }
+
+        .section-break {
+            grid-column: 1 / -1;
+            margin: 20px 0 10px;
+        }
+        .section-break h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .section-break p {
+            color: #555;
+            margin-top: 5px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #1A2332;
+            color: #b0b0b0;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-col p { font-size: 0.9rem; line-height: 1.8; color: #b0b0b0; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #b0b0b0; transition: all 0.2s; font-size: 0.9rem; }
+        .footer-col ul li a:hover { color: white; padding-right: 5px; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .plans-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+        }
+        @media (max-width: 768px) {
+            .main-grid { flex-direction: column; }
+            .sidebar { 
+                width: 100%; 
+                position: static; 
+                display: flex; 
+                flex-wrap: wrap; 
+                gap: 8px; 
+                padding: 15px; 
+                top: auto;
+            }
+            .sidebar h3 { width: 100%; margin-bottom: 5px; }
+            .menu-item { flex: 1 1 45%; padding: 8px 12px; font-size: 0.85rem; }
+            .header-inner { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .nav { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .top-badge { 
+                position: relative; 
+                top: 0; 
+                left: 0; 
+                width: 100%; 
+                text-align: center; 
+                border-radius: 8px 8px 0 0; 
+                margin-bottom: 10px; 
+            }
+            .insurance-card { padding-top: 15px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+            .page-header h1 { font-size: 1.6rem; }
+            .price-large { font-size: 1rem; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 10px; }
+            .plans-grid { gap: 20px; }
+            .price-box { flex-direction: column; align-items: stretch; }
+            .buy-btn { width: 100%; text-align: center; }
+            .header-row { flex-direction: column; align-items: stretch; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <div class="logo-text">آتیه سازان <span>امید زندگی</span></div>
+            </div>
+            <nav class="nav" aria-label="منوی اصلی">
+                <a href="index.html">صفحه اصلی</a>
+                <a href="#contact">درباره ما</a>
+                <a href="#contact">تماس با ما</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="btn-primary">صدور آنلاین</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE TITLE -->
+    <section class="page-header">
+        <div class="container">
+            <h1>انواع بیمه‌های آتیه سازان</h1>
+            <p>مجموعه‌ای کامل از خدمات بیمه‌ای برای محافظت از آنچه برایتان ارزشمند است</p>
+        </div>
+    </section>
+
+    <!-- MAIN (SIDEBAR + CONTENT) -->
+    <main class="container">
+        <div class="main-grid">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar" aria-label="دسته‌بندی بیمه‌ها">
+                <h3>دسته‌بندی‌ها</h3>
+                <a href="#" class="menu-item active">طرح بیمه آتش سوزی سامان</a>
+                <a href="#" class="menu-item"></a>
+                <a href="#" class="menu-item"></a>
+                <a href="#" class="menu-item"></a>
+                <a href="#" class="menu-item"></a>
+            </aside>
+
+            <!-- CONTENT -->
+            <section class="content-area">
+                <div class="subcategory-section">
+                    <h2>طرح‌های بیمه منازل مسکونی + پوشش جنگ</h2>
+                    <p class="section-desc">بیمه منازل مسکونی با پوشش جنگ یکی از کامل‌ترین راهکارهای بیمه برای محافظت از خانه و دارایی شما در برابر تمامی خطرهای احتمالی است.</p>
+                    
+                    <!-- GRID OF PLANS -->
+                    <div class="plans-grid">
+						
+                        <!-- BOX: Tehran & Alborz -->
+                        <div class="insurance-card">
+                            <div class="top-badge">برای ساکنان تهران و البرز</div>
+                            <div class="card-header">
+                                <div class="header-row">
+                                    <div class="title-text">بیمه منازل مسکونی با <span>پوشش جنگ</span></div>
+                                    <div class="price-large">۶۵,۰۰۰,۰۰۰,۰۰۰</div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="desc-text">ساختمان: <span>۵۰ میلیارد ریال</span></div>
+                                    <div class="desc-text">اثاثیه: <span>۱۵ میلیارد ریال</span></div>
+                                </div>
+                                <div class="price-box">
+                                    <div class="price-annual"><span>۱۳۵,۶۴۷,۵۰۰</span> ریال / سالانه</div>
+                                    <button class="buy-btn" aria-label="خرید بیمه"><a href="https://digiform.ir/w06443e365">خرید بیمه</a></button>
+                                </div>
+                            </div>
+                            <div class="details-toggle-container">
+                                <button class="details-toggle-btn" data-target="details1" aria-expanded="false">مشاهده جزئیات</button>
+                            </div>
+                            <div class="card-details" id="details1" role="region" aria-label="جزئیات بیمه">
+                                <div class="section-title">خطرات تحت پوشش</div>
+                                <div class="risks-grid">
+                                    <div class="risk-item">آتش‌سوزی، صاعقه، انفجار</div>
+                                    <div class="risk-item">پوشش جنگ و بمباران (فرانشیز <span>۲۵ درصد</span>)</div>
+                                    <div class="risk-item">سیل و طغیان رودخانه (فرانشیز <span>۱۰ درصد</span>)</div>
+                                    <div class="risk-item">ضایعات برف و باران (فرانشیز <span>۱۰ درصد</span>) - ۱ ماه انتظار</div>
+                                    <div class="risk-item">زمین‌لرزه و آتش‌فشان (فرانشیز <span>۱۰ درصد</span>)</div>
+                                    <div class="risk-item">ریزش رانش و فرونشست زمین (فرانشیز <span>۱۰ درصد</span>) - ۲ ماه انتظار</div>
+                                    <div class="risk-item">ترکیدگی لوله آب (فرانشیز <span>۱۰ درصد</span>) - ۱ ماه انتظار</div>
+                                    <div class="risk-item">طوفان و تندباد (فرانشیز <span>۱۰ درصد</span>)</div>
+                                </div>
+                                <div class="section-title">سایر پوشش‌ها</div>
+                                <div class="other-covers">
+                                    <div class="cover-item"><div class="cover-price">۵ میلیارد</div><div class="cover-text">هزینه پاکسازی</div></div>
+                                    <div class="cover-item"><div class="cover-price">۵ میلیارد</div><div class="cover-text">اجاره اسکان موقت</div></div>
+                                    <div class="cover-item"><div class="cover-price">۵ میلیارد</div><div class="cover-text">مسئولیت مالی در قبال همسایگان</div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOX: Other Cities -->
+                        <div class="insurance-card">
+                            <div class="top-badge">برای ساکنان سایر شهرها (به‌جز تهران و البرز)</div>
+                            <div class="card-header">
+                                <div class="header-row">
+                                    <div class="title-text">بیمه منازل مسکونی با <span>پوشش جنگ</span></div>
+                                    <div class="price-large">۶۵,۰۰۰,۰۰۰,۰۰۰</div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="desc-text">ساختمان: <span>۵۰ میلیارد ریال</span></div>
+                                    <div class="desc-text">اثاثیه: <span>۱۵ میلیارد ریال</span></div>
+                                </div>
+                                <div class="price-box">
+                                    <div class="price-annual"><span>۸۹,۸۹۷,۵۰۰</span> ریال / سالانه</div>
+                                    <button class="buy-btn" aria-label="خرید بیمه">خرید بیمه</button>
+                                </div>
+                            </div>
+                            <div class="details-toggle-container">
+                                <button class="details-toggle-btn" data-target="detailsOther" aria-expanded="false">مشاهده جزئیات</button>
+                            </div>
+                            <div class="card-details" id="detailsOther" role="region" aria-label="جزئیات بیمه">
+                                <div class="section-title">خطرات تحت پوشش</div>
+                                <div class="risks-grid">
+                                    <div class="risk-item">آتش‌سوزی، صاعقه، انفجار</div>
+                                    <div class="risk-item">پوشش جنگ و بمباران (فرانشیز <span>۲۵ درصد</span>)</div>
+                                    <div class="risk-item">سیل و طغیان رودخانه (فرانشیز <span>۱۰ درصد</span>)</div>
+                                    <div class="risk-item">ضایعات برف و باران (فرانشیز <span>۱۰ درصد</span>) - ۱ ماه انتظار</div>
+                                    <div class="risk-item">زمین‌لرزه و آتش‌فشان (فرانشیز <span>۱۰ درصد</span>)</div>
+                                    <div class="risk-item">ریزش رانش و فرونشست زمین (فرانشیز <span>۱۰ درصد</span>) - ۲ ماه انتظار</div>
+                                    <div class="risk-item">ترکیدگی لوله آب (فرانشیز <span>۱۰ درصد</span>) - ۱ ماه انتظار</div>
+                                    <div class="risk-item">طوفان و تندباد (فرانشیز <span>۱۰ درصد</span>)</div>
+                                </div>
+                                <div class="section-title">سایر پوشش‌ها</div>
+                                <div class="other-covers">
+                                    <div class="cover-item"><div class="cover-price">۵ میلیارد</div><div class="cover-text">هزینه پاکسازی</div></div>
+                                    <div class="cover-item"><div class="cover-price">۵ میلیارد</div><div class="cover-text">اجاره اسکان موقت</div></div>
+                                    <div class="cover-item"><div class="cover-price">۵ میلیارد</div><div class="cover-text">مسئولیت مالی در قبال همسایگان</div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== Section Break ===== -->
+                        <div class="section-break">
+                            <h2>طرح‌های بیمه منازل مسکونی</h2>
+                            <p>شرکت بیمه سامان به منظور فرهنگسازی برای خرید و داشتن بیمه نامه آتش سوزی، به صورت دوره‌ای، طرح‌های مختلف خود را در قالب فروش‌های ویژه و مناسبتی عرضه می‌نماید. داشتن بیمه نامه آتش سوزی منازل مسکونی، اقدامی موثر و هوشمندانه برای جبران خسارات مالی فراوان در حوادث ناگهانی است و ارمغان آن، آینده‌ای آرام و بدون نگرانی در هنگام بروز حادثه خواهد بود.</p>
+                        </div>
+
+                        <!-- BOX: Gold Plan -->
+                        <div class="insurance-card">
+                            <div class="top-badge">طرح طلایی</div>
+                            <div class="card-header">
+                                <div class="header-row">
+                                    <div class="title-text">بیمه منازل مسکونی</div>
+                                    <div class="price-large">۶۵,۰۰۰,۰۰۰,۰۰۰</div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="desc-text">ساختمان: <span>۵۰ میلیارد ریال</span></div>
+                                    <div class="desc-text">اثاثیه: <span>۱۵ میلیارد ریال</span></div>
+                                </div>
+                                <div class="price-box">
+                                    <div class="price-annual"><span>۳۴,۹۴۸,۰۰۰</span> ریال / سالانه</div>
+                                    <button class="buy-btn" aria-label="خرید بیمه"><a href="https://digiform.ir/w06443e365">خرید بیمه</a></button>
+                                </div>
+                            </div>
+                            <div class="details-toggle-container">
+                                <button class="details-toggle-btn" data-target="details2" aria-expanded="false">مشاهده جزئیات</button>
+                            </div>
+                            <div class="card-details" id="details2" role="region" aria-label="جزئیات بیمه">
+                                <div class="section-title">خطرات تحت پوشش</div>
+                                <div class="risks-grid">
+                                    <div class="risk-item">آتش‌سوزی، صاعقه، انفجار</div>
+                                    <div class="risk-item">زلزله و آتش‌فشان (فرانشیز <span>۱۵ درصد</span>)</div>
+                                    <div class="risk-item">سیل و طغیان رودخانه (فرانشیز <span>۱۰ درصد</span>)</div>
+                                    <div class="risk-item">ضایعات برف و باران (فرانشیز <span>۱۰ درصد</span>) - ۱ ماه انتظار</div>
+                                    <div class="risk-item">ترکیدگی لوله آب (فرانشیز <span>۱۰ درصد</span>) - ۱ ماه انتظار</div>
+                                    <div class="risk-item">طوفان و تندباد (فرانشیز <span>۱۰ درصد</span>)</div>
+                                </div>
+                                <div class="section-title">سایر پوشش‌ها</div>
+                                <div class="other-covers">
+                                    <div class="cover-item"><div class="cover-price">۵ میلیارد</div><div class="cover-text">هزینه پاکسازی</div></div>
+                                    <div class="cover-item"><div class="cover-price">۵ میلیارد</div><div class="cover-text">اجاره اسکان موقت</div></div>
+                                    <div class="cover-item"><div class="cover-price">۵ میلیارد</div><div class="cover-text">مسئولیت همسایگان</div></div>
+                                    <div class="cover-item"><div class="cover-price">۲ میلیارد</div><div class="cover-text">هزینه پزشکی</div></div>
+                                    <div class="cover-item"><div class="cover-price">۷ میلیارد</div><div class="cover-text">هزینه فوت</div></div>
+                                    <div class="cover-item"><div class="cover-price">۱۳ میلیارد</div><div class="cover-text">نوسان برق (فرانشیز <span>۲۵ درصد</span>)</div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOX: Silver Plan -->
+                        <div class="insurance-card">
+                            <div class="top-badge">طرح نقره‌ای</div>
+                            <div class="card-header">
+                                <div class="header-row">
+                                    <div class="title-text">بیمه منازل مسکونی</div>
+                                    <div class="price-large">۳۵,۰۰۰,۰۰۰,۰۰۰</div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="desc-text">ساختمان: <span>۲۵ میلیارد ریال</span></div>
+                                    <div class="desc-text">اثاثیه: <span>۱۰ میلیارد ریال</span></div>
+                                </div>
+                                <div class="price-box">
+                                    <div class="price-annual"><span>۱۳,۸۹۳,۰۰۰</span> ریال / سالانه</div>
+                                    <button class="buy-btn" aria-label="خرید بیمه">خرید بیمه</button>
+                                </div>
+                            </div>
+                            <div class="details-toggle-container">
+                                <button class="details-toggle-btn" data-target="details3" aria-expanded="false">مشاهده جزئیات</button>
+                            </div>
+                            <div class="card-details" id="details3" role="region" aria-label="جزئیات بیمه">
+                                <div class="section-title">خطرات تحت پوشش</div>
+                                <div class="risks-grid">
+                                    <div class="risk-item">آتش‌سوزی، صاعقه، انفجار</div>
+                                    <div class="risk-item">زلزله و آتش‌فشان (فرانشیز <span>۱۵ درصد</span>)</div>
+                                    <div class="risk-item">سیل و طغیان رودخانه</div>
+                                    <div class="risk-item">ضایعات برف و باران (فرانشیز <span>۱۰ درصد</span>) - ۱ ماه انتظار</div>
+                                    <div class="risk-item">ترکیدگی لوله آب (فرانشیز <span>۱۰ درصد</span>) - ۱ ماه انتظار</div>
+                                    <div class="risk-item">طوفان و تندباد (فرانشیز <span>۱۰ درصد</span>)</div>
+                                </div>
+                                <div class="section-title">سایر پوشش‌ها</div>
+                                <div class="other-covers">
+                                    <div class="cover-item"><div class="cover-price">۴ میلیارد</div><div class="cover-text">هزینه پاکسازی</div></div>
+                                    <div class="cover-item"><div class="cover-price">۴ میلیارد</div><div class="cover-text">اجاره اسکان موقت</div></div>
+                                    <div class="cover-item"><div class="cover-price">۴ میلیارد</div><div class="cover-text">مسئولیت همسایگان</div></div>
+                                    <div class="cover-item"><div class="cover-price">۱ میلیارد</div><div class="cover-text">هزینه پزشکی</div></div>
+                                    <div class="cover-item"><div class="cover-price">۴ میلیارد</div><div class="cover-text">هزینه فوت</div></div>
+                                    <div class="cover-item"><div class="cover-price">۷ میلیارد</div><div class="cover-text">نوسان برق (فرانشیز <span>۲۵ درصد</span>)</div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> <!-- End Plans Grid -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>آتیه سازان امید زندگی</h4>
+                    <p>
+                        ارائه خدمات بیمه‌ای متنوع و با کیفیت به اشخاص حقیقی و حقوقی با رویکرد نوآورانه، ماموریت ما در راه رسیدن به آرمان و چشم‌انداز آتیه سازان امید زندگی است.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="#">انواع بیمه</a></li>
+                        <li><a href="#">انتقادات و نارضایتی‌ها</a></li>
+                        <li><a href="#">اخبار آتیه سازان</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>لینک‌های مفید</h4>
+                    <ul>
+                        <li><a href="#">مراکز درمانی طرف قرارداد</a></li>
+                        <li><a href="#">استعلام بیمه از بیمه مرکزی</a></li>
+                        <li><a href="#">فرصت‌های شغلی</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul style="font-size:0.9rem; color:#b0b0b0;">
+                        <li>📍 بندرعباس، حدفاصل قدس و مرادی، نبش رضوان چهار، ساختمان مشیر، طبقه 4</li>
+                        <li>📞 09177971462</li>
+                        <li>📧 as.m7.nazaribajgan@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© ۱۴۰۵ آتیه سازان امید زندگی ۲۷۹۷. تمامی حقوق محفوظ است.</div>
+                <div>
+                    <a href="#" style="color:#b0b0b0; margin-left:15px;">نقشه سایت</a>
+                    <a href="#" style="color:#b0b0b0;">حریم خصوصی</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JQUERY SCRIPT -->
+    <script>
+        $(document).ready(function() {
+            $(".details-toggle-btn").click(function() {
+                var $btn = $(this);
+                var targetId = "#" + $btn.data("target");
+                var $details = $(targetId);
+                var $card = $btn.closest(".insurance-card");
+                
+                $details.slideToggle(300, function() {
+                    var isVisible = $details.is(":visible");
+                    $btn.text(isVisible ? "بستن جزئیات" : "مشاهده جزئیات");
+                    $btn.attr("aria-expanded", isVisible);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
