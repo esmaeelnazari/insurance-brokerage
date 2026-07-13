@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa-IR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بیمه عمر اندوخته‌دار سیمازر | آتیه سازان امید زندگی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-color: #0D47A1;
+            --primary-light: #1976D2;
+            --primary-dark: #0A2F6E;
+            --secondary-color: #FF8F00;
+            --text-color: #333333;
+            --bg-light: #F5F7FA;
+            --bg-white: #FFFFFF;
+            --border-color: #E0E0E0;
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.1);
+            --red-color: #d60000;
+            
+            --secondary-gold: #d4af37;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-gray: #f3f4f6;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --max-width: 1200px;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+            line-height: 1.8;
+            direction: rtl;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background-color: var(--primary-light); }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-soft);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-text { font-size: 1.2rem; font-weight: 700; color: var(--primary-color); }
+        .logo-text span { color: var(--secondary-color); }
+        .nav { display: flex; gap: 25px; }
+        .nav a { font-size: 0.95rem; color: var(--text-color); transition: color 0.2s; }
+        .nav a:hover { color: var(--primary-color); }
+
+        /* ===== PAGE TITLE ===== */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
+        .page-header p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        /* ===== MAIN GRID (Sidebar + Content) ===== */
+        .main-grid {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            margin-bottom: 60px;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+            position: sticky;
+            top: 100px;
+        }
+        .sidebar h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--text-color);
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(13, 71, 161, 0.08);
+            color: var(--primary-color);
+            padding-right: 16px;
+        }
+
+        /* ===== CONTENT AREA ===== */
+        .content-area { flex: 1; }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            background: var(--bg-white);
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-soft);
+        }
+        .breadcrumb a:hover { color: var(--secondary-color); }
+        .breadcrumb span { color: var(--text-color); }
+
+        /* ===== CONTENT STYLES (مطابق با عکس سیمازر) ===== */
+        .content-card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        .sub-title {
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 30px 0 15px 0;
+            border-right: 4px solid var(--secondary-color);
+            padding-right: 10px;
+        }
+
+        .content-text {
+            text-align: justify;
+            font-size: 1.05rem;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        /* ===== LIST STYLES (دقیقاً مشابه عکس‌ها) ===== */
+        .bullet-list {
+            padding-right: 5px;
+            margin-bottom: 20px;
+        }
+        .bullet-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+        .bullet-item .bullet-icon {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        /* ===== CATALOG STYLES (دقیقاً مشابه عکس) ===== */
+        .catalog-box {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .catalog-box h3 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+        .catalog-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .catalog-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-color);
+            font-size: 1.05rem;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        .catalog-item:hover {
+            color: var(--primary-color);
+        }
+        .catalog-item i {
+            color: var(--red-color);
+            font-size: 1.6rem;
+        }
+
+        /* ===== CLAIM SECTION ===== */
+        .claim-sub-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #1A2332;
+            color: #b0b0b0;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-col p { font-size: 0.9rem; line-height: 1.8; color: #b0b0b0; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #b0b0b0; transition: all 0.2s; font-size: 0.9rem; }
+        .footer-col ul li a:hover { color: white; padding-right: 5px; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            .main-grid { flex-direction: column; }
+            .sidebar { width: 100%; position: static; display: flex; flex-wrap: wrap; gap: 8px; padding: 15px; top: auto; }
+            .sidebar h3 { width: 100%; margin-bottom: 5px; }
+            .menu-item { flex: 1 1 45%; padding: 8px 12px; font-size: 0.85rem; }
+            .header-inner { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .nav { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+            .page-header h1 { font-size: 1.6rem; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <div class="logo-text">آتیه سازان <span>امید زندگی</span></div>
+            </div>
+            <nav class="nav" aria-label="منوی اصلی">
+                <a href="index.html">صفحه اصلی</a>
+                <a href="#contact">درباره ما</a>
+                <a href="#contact">تماس با ما</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="btn-primary">صدور آنلاین</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE TITLE -->
+    <section class="page-header">
+        <div class="container">
+            <h1>بیمه‌نامه عمر اندوخته‌دار سیمازر</h1>
+            <p>سرمایه‌گذاری مطمئن در طلا با پشتوانه بیمه کارآفرین</p>
+        </div>
+    </section>
+
+    <!-- MAIN (SIDEBAR + CONTENT) -->
+    <main class="container">
+        <div class="main-grid">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar" aria-label="دسته‌بندی بیمه‌ها">
+                <h3>دسته‌بندی‌ها</h3>
+                <a href="بیمه عمر بر پایه طلا (زرسام).html" class="menu-item">بر پایه طلا (زرسام)-طرح سامان</a>
+                <a href="بیمه اندوخته دار سیمازر.html" class="menu-item active">سیمازر-طرح کارآفرین</a>
+            </aside>
+
+            <!-- CONTENT -->
+            <section class="content-area">
+
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="index.html">صفحه اصلی</a> / 
+                    <a href="بیمه درمانی.html">بیمه‌ها</a> / 
+                    <span>بیمه عمر اندوخته‌دار سیمازر</span>
+                </div>
+
+                <!-- SECTION 1: INTRO -->
+                <div class="content-card">
+                    <h2 class="section-title">معرفی بیمه سیمازر</h2>
+                    <p class="content-text">
+                        شرکت بیمه کارآفرین برای نخستین بار در کشور، در سال ۱۳۸۳، طرح بیمه‌نامه عمر و سرمایه‌گذاری انفرادی را به بازار عرضه نمود. این بیمه‌نامه به گواه فعالان صنعت بیمه، به نقطه عطفی در مسیر رشد بیمه‌های زندگی تبدیل شد. بیمه کارآفرین در ادامه رسالت خود در ارائه خدمات با کیفیت، محصولات عمر و سرمایه‌گذاری مشترک، اندوخته‌دار امید و بازنشستگی را طراحی و به بازار بیمه‌های زندگی عرضه نمود.
+                    </p>
+                    <p class="content-text">
+                        اینک با پشتوانه بیش از دو دهه سابقه فعالیت در صنعت بیمه و تمرکز بر بازار بیمه‌های زندگی، و با تحلیل شرایط اقتصادی و بهره‌گیری از مدل‌های مالی و سرمایه‌گذاری، بیمه‌نامه سیمازر که یک بیمه‌نامه متصل به دارایی می‌باشد، طراحی و ارائه شده است. در این محصول، ضمن حفظ کیفیت پوشش‌های متنوع بیمه‌ای، سرمایه‌گذاری بیمه‌نامه بر اساس <strong>شاخص شمش طلای بورس کالا تضمین می‌گردد</strong>. بیمه‌گزار می‌تواند در طول مدت اعتبار بیمه‌نامه، بدون محدودیت و فارغ از ریسک‌های متداول نگهداری فیزیکی، نسبت به خرید و فروش طلا اقدام نماید.
+                    </p>
+                </div>
+
+                <!-- SECTION 2: WHY SIMAZER -->
+                <div class="content-card">
+                    <h2 class="section-title">چرا سیمازر؟</h2>
+                    <p class="content-text">
+                        طلا همواره نماد ثبات، امنیت و ارزش ماندگار بوده است؛ دارایی‌ای که به‌ویژه در شرایط تورمی، ابزاری مؤثر برای حفظ و رشد سرمایه به‌شمار می‌آید. سیمازر این امکان را فراهم می‌سازد تا بیمه‌گزار، ضمن بهره‌مندی از پوشش‌های متنوع بیمه‌ای به‌عنوان پشتوانه‌ای قابل اتکاء در برابر ریسک‌های زندگی، بدون نیاز به دانش تخصصی مالی و با حداقل آشنایی با قوانین و مقررات، در طلا سرمایه‌گذاری نماید.
+                    </p>
+                    <p class="content-text">
+                        در سیمازر، بیمه کارآفرین به نمایندگی از بیمه‌گزاران، اقدام به سرمایه‌گذاری اندوخته بیمه‌نامه‌ها در بازارهای رسمی و قانونی طلا (بورس‌کالا، اوراق بهادار و ...) می‌نماید و امکان مشاهده و دسترسی به اندوخته را از طریق سامانه‌های خدمات آنلاین خود، به ساده‌ترین شکل ممکن فراهم نموده است.
+                    </p>
+                </div>
+
+                <!-- SECTION 3: CATALOG (مطابق عکس دوم شما) -->
+                <div class="catalog-box">
+                    <h3>کاتالوگ و فایل‌های پیوست</h3>
+                    <div class="catalog-list">
+                        <a href="-3783790360268562686_10028691801642.pdf" class="catalog-item"><i class="fas fa-file-pdf"></i> <span>بروشور بیمه عمر اندوخته دار سیمازر</span></a>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: CONDITIONS -->
+                <div class="content-card">
+                    <h2 class="section-title">شرایط عمومی و اختصاصی</h2>
+                    
+                    <h3 class="sub-title">شرایط کلی بیمه‌نامه:</h3>
+                    <div class="bullet-list">
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>بازه سنی ارائه محصول:</strong> از بدو تولد تا ۶۵ سالگی</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>شیوه پرداخت حق‌بیمه:</strong> سالانه، شش‌ماهه، سه‌ماهه، ماهانه، یکجا</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>مدت بیمه‌نامه:</strong> ۵ تا ۳۰ سال</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>حداقل حق‌بیمه:</strong> ۱۰۰،۰۰۰،۰۰۰ ریال معادل ده میلیون تومان</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>حداکثر حق بیمه:</strong> ۵۰۰،۰۰۰،۰۰۰،۰۰۰ ریال معادل ۵۰ میلیارد تومان</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>ضریب افزایش سالانه حق‌بیمه:</strong> ۰%، ۱۰%، ۱۵%، ۲۰% و ۲۵%</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>ضریب افزایش سالانه سرمایه فوت:</strong> ۰%، ۵%، ۱۰%، ۱۵% و ۲۰%</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>افزایش سرمایه‌گذاری:</strong> بدون محدودیت از نظر تعداد دفعات</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>برداشت از اندوخته (بازخرید بخشی):</strong> بدون محدودیت تعداد دفعات تا سقف ۹۰٪ اندوخته بیمه‌نامه</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>فسخ بیمه‌نامه:</strong> درصورت انصراف بیمه‌گزار از خرید/ادامه قرارداد، مبلغ اندوخته پس از کسر هزینه‌های مستهلک نشده پرداخت می‌گردد.</span></div>
+                    </div>
+
+                    <h3 class="sub-title">هزینه‌ها و صرفه‌های مالیاتی:</h3>
+                    <div class="bullet-list">
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>هزینه صدور دارائی:</strong> در زمان افزایش سرمایه‌گذاری ۱٪ از مبالغ واریزی بابت هزینه صدور دارائی از مبلغ سرمایه‌گذاری کسر می‌گردد.</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>هزینه ابطال دارائی:</strong> در زمان بازخرید بخشی (برداشت از اندوخته) و کلی و مختومه شدن بیمه‌نامه، ۲٪ از اندوخته بابت هزینه ابطال دارائی کسر می‌گردد.</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>صرفه‌های مالیاتی:</strong> این بیمه‌نامه مشمول معافیت‌های مالیاتی موضوع ماده ۱۳۶ و ۱۳۷ ق.م.م می‌باشد.</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span><strong>پرداخت وام و ابطال:</strong> در این بیمه‌نامه امکان پرداخت وام و همچنین امکان ابطال وجود ندارد.</span></div>
+                    </div>
+
+                    <h3 class="sub-title">مزایای سرمایه‌گذاری:</h3>
+                    <div class="bullet-list">
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>حفظ ارزش سرمایه در برابر تورم با استفاده از دارایی امن طلا</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>عدم نگرانی از ریسک‌های متداول خرید، نگهداری و فروش فیزیکی طلا</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>بهره‌مندی از صرفه‌های مالیاتی</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>دسترسی آسان و نقدشوندگی بالا</span></div>
+                    </div>
+                    
+                    <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; border-right: 4px solid var(--secondary-color); margin-top: 20px;">
+                        <strong>تضمین سرمایه‌گذاری:</strong> بر اساس شاخص شمش طلای بورس کالا با کد معاملاتی GOB1CD0001
+                    </div>
+                </div>
+
+                <!-- SECTION 5: CLAIM GUIDE -->
+                <div class="content-card">
+                    <h2 class="section-title">راهنمای دریافت خسارت</h2>
+
+                    <span class="claim-sub-title">مدارک مشترک انواع خسارت‌ها:</span>
+                    <div class="bullet-list">
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>تکمیل فرم اعلام خسارت توسط ذی‌حق مطابق فرم شماره ۱.</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>اصل بیمه‌نامه و اوراق الحاقی آن.</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>اصل و تصویر مدارک شناسائی بیمه‌گزار، بیمه‌شده و ذینفعان.</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>تصویر برابر با اصل مدارک کامل بیمارستانی و گزارش اورژانس (در صورت وجود).</span></div>
+                    </div>
+
+                    <span class="claim-sub-title">فوت به هر علت:</span>
+                    <div class="bullet-list">
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>تصویر برابر با اصل گواهی فوت متوفی (صادره از اداره ثبت احوال).</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>تصویر برابر با اصل جواز دفن متوفی</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>تصویر برابر با اصل گواهی فوت سن بالای ۷ روز (صادره از بیمارستان یا پزشکی قانونی).</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>تصویر برابر با اصل گواهی حصر وراثت نامحدود در صورتی که ذینفع "وراث قانونی" باشد.</span></div>
+                    </div>
+
+                    <span class="claim-sub-title">امراض خاص:</span>
+                    <div class="bullet-list">
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>مدرک مثبته در خصوص ابتلا به امراض (اسناد بیمارستانی، عمل جراحی، پاتولوژی، و...).</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>تکمیل فرم اظهار نظر پزشک معالج (فرم شماره ۲): گواهی پزشک مبنی بر نوع، زمان شروع و تشخیص بیماری.</span></div>
+                    </div>
+
+                    <span class="claim-sub-title">فوت به علت حادثه:</span>
+                    <div class="bullet-list">
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>گواهی فوت تایید شده اداره ثبت احوال.</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>مدارک مرتبط با اصالت حادثه صادره از مراجع ذیصلاح قانونی، شامل گزارش‌های شرح حادثه، کروکی حادثه و....</span></div>
+                        <div class="bullet-item"><i class="fas fa-angle-left bullet-icon"></i> <span>گواهینامه رانندگی بیمه شده (در موارد حادثه ترافیکی).</span></div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>آتیه سازان امید زندگی</h4>
+                    <p>
+                        ارائه خدمات بیمه‌ای متنوع و با کیفیت به اشخاص حقیقی و حقوقی با رویکرد نوآورانه، ماموریت ما در راه رسیدن به آرمان و چشم‌انداز آتیه سازان امید زندگی است.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="#">انواع بیمه</a></li>
+                        <li><a href="#">انتقادات و نارضایتی‌ها</a></li>
+                        <li><a href="#">اخبار آتیه سازان</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>لینک‌های مفید</h4>
+                    <ul>
+                        <li><a href="#">مراکز درمانی طرف قرارداد</a></li>
+                        <li><a href="#">استعلام بیمه از بیمه مرکزی</a></li>
+                        <li><a href="#">فرصت‌های شغلی</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul style="font-size:0.9rem; color:#b0b0b0;">
+                        <li>📍 بندرعباس، حدفاصل قدس و مرادی، نبش رضوان چهار، ساختمان مشیر، طبقه 4</li>
+                        <li>📞 09177971462</li>
+                        <li>📧 as.m7.nazaribajgan@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© ۱۴۰۵ آتیه سازان امید زندگی ۲۷۹۷. تمامی حقوق محفوظ است.</div>
+                <div>
+                    <a href="#" style="color:#b0b0b0; margin-left:15px;">نقشه سایت</a>
+                    <a href="#" style="color:#b0b0b0;">حریم خصوصی</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
