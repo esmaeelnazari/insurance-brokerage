@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa-IR">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بیمه موبایل و تبلت سامان</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-color: #0D47A1;
+            --primary-light: #1976D2;
+            --primary-dark: #0A2F6E;
+            --secondary-color: #FF8F00;
+            --text-color: #333333;
+            --bg-light: #F5F7FA;
+            --bg-white: #FFFFFF;
+            --border-color: #E0E0E0;
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.1);
+            --red-color: #d60000;
+        }
+
+        :root {
+    --bg-white: #FFFFFF;
+    --bg-gray: #f3f4f6;
+    --text-light: #6b7280;
+    --text-dark: #1f2937;
+    --primary-dark: #0A2F6E;
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --radius-lg: 24px;
+    --radius-sm: 10px;
+}
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+            line-height: 1.7;
+            direction: rtl;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background-color: var(--primary-light); }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-soft);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-text { font-size: 1.2rem; font-weight: 700; color: var(--primary-color); }
+        .logo-text span { color: var(--secondary-color); }
+        .nav { display: flex; gap: 25px; }
+        .nav a { font-size: 0.95rem; color: var(--text-color); transition: color 0.2s; }
+        .nav a:hover { color: var(--primary-color); }
+
+        /* ===== PAGE HEADER / IMAGE INTRO ===== */
+        .page-intro-section {
+            padding: 40px 0;
+            margin-bottom: 30px;
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow-soft);
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .intro-text h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+        .intro-text p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        .intro-text h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+        .breadcrumb a { color: var(--primary-color); }
+        .breadcrumb span { color: #999; }
+
+        /* ===== MAIN GRID (Sidebar + Content) ===== */
+        .main-grid {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            margin-bottom: 60px;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+            position: sticky;
+            top: 100px;
+        }
+        .sidebar h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--text-color);
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(13, 71, 161, 0.08);
+            color: var(--primary-color);
+            padding-right: 16px;
+        }
+
+        /* ===== CONTENT AREA ===== */
+        .content-area { flex: 1; }
+        
+        .subcategory-section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .subcategory-section .section-desc {
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        /* گرید ۲ ستونه برای باکس‌ها */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* ===== INSURANCE CARDS ===== */
+        .insurance-card {
+            background: #ffffff;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            padding: 25px 15px 15px 15px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+        .insurance-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .top-badge {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background-color: #1e4270;
+            color: #fff;
+            padding: 6px 18px;
+            border-radius: 8px 8px 0 0;
+            font-weight: bold;
+            font-size: 0.85rem;
+            z-index: 10;
+        }
+
+        .card-header {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .title-text { font-size: 1rem; font-weight: bold; color: #000; }
+        .title-text span { color: var(--red-color); }
+
+        .price-large { font-size: 1.2rem; font-weight: bold; color: var(--red-color); direction: ltr; }
+
+        .desc-text { font-size: 0.85rem; color: #333; }
+        .desc-text span { color: var(--red-color); font-weight: bold; }
+
+        .price-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+        .price-annual { font-size: 0.95rem; color: #555; direction: ltr; }
+        .price-annual span { font-weight: bold; color: #000; }
+        .buy-btn {
+            background-color: #1e4270;
+            color: #fff;
+            border: none;
+            padding: 6px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .buy-btn:hover { background-color: #15324f; }
+
+        /* Discount Badge */
+        .discount-badge {
+            background-color: var(--red-color);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* Toggle Button */
+        .details-toggle-container {
+            text-align: center;
+            margin-top: 15px;
+            position: relative;
+        }
+        .details-toggle-container::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #eeeeee;
+            z-index: 0;
+        }
+        .details-toggle-btn {
+            position: relative;
+            z-index: 1;
+            background: #fff;
+            border: 1px solid #9ab4d4;
+            color: #1e4270;
+            padding: 4px 15px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .details-toggle-btn:hover {
+            background: #f0f5ff;
+        }
+
+        /* Details (Hidden initially) */
+        .card-details {
+            display: none;
+            margin-top: 20px;
+            border-top: 1px solid #eeeeee;
+            padding-top: 15px;
+        }
+
+        .section-title { font-size: 1rem; font-weight: bold; text-align: center; margin-bottom: 15px; color: #000; }
+        .risks-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .risk-item { text-align: center; font-size: 0.85rem; color: #333; position: relative; }
+        .risk-item::before { content: "•"; color: var(--red-color); margin-left: 5px; font-weight: bold; }
+
+        /* ===== COMMITMENTS SECTION ===== */
+        .commitments-section {
+            margin-top: 50px;
+            padding: 20px 0;
+        }
+        .commitments-header {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .commitments-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .commitments-header p {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        .commitments-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .commitment-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 160px;
+        }
+        .commitment-card .icon {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            background: #f0f4ff;
+            padding: 10px;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .commitment-card p {
+            font-size: 0.9rem;
+            color: #444;
+            line-height: 1.6;
+        }
+        .commitment-card .bold { font-weight: bold; }
+
+        /* ===== ADVANTAGES SECTION ===== */
+        .advantages-section {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            margin-top: 40px;
+            text-align: center;
+        }
+        .advantages-section h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+        .advantages-section .sub-text {
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .advantage-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            padding: 10px;
+        }
+        .advantage-item .icon-circle {
+            background: var(--primary-dark);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .advantage-item p {
+            font-size: 0.85rem;
+            color: #333;
+            line-height: 1.6;
+        }
+        .advantage-item .highlight {
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #1A2332;
+            color: #b0b0b0;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-col p { font-size: 0.9rem; line-height: 1.8; color: #b0b0b0; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #b0b0b0; transition: all 0.2s; font-size: 0.9rem; }
+        .footer-col ul li a:hover { color: white; padding-right: 5px; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .plans-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+            .intro-grid { grid-template-columns: 1fr; text-align: center; }
+            .commitments-grid { grid-template-columns: 1fr 1fr; }
+            .advantages-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .main-grid { flex-direction: column; }
+            .sidebar { 
+                width: 100%; 
+                position: static; 
+                display: flex; 
+                flex-wrap: wrap; 
+                gap: 8px; 
+                padding: 15px; 
+                top: auto;
+            }
+            .sidebar h3 { width: 100%; margin-bottom: 5px; }
+            .menu-item { flex: 1 1 45%; padding: 8px 12px; font-size: 0.85rem; }
+            .header-inner { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .nav { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .top-badge { 
+                position: relative; 
+                top: 0; 
+                left: 0; 
+                width: 100%; 
+                text-align: center; 
+                border-radius: 8px 8px 0 0; 
+                margin-bottom: 10px; 
+            }
+            .insurance-card { padding-top: 15px; }
+            .risks-grid { grid-template-columns: 1fr 1fr; }
+            .commitments-grid { grid-template-columns: 1fr; }
+            .advantages-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 10px; }
+            .plans-grid { gap: 20px; }
+            .price-box { flex-direction: column; align-items: stretch; }
+            .buy-btn { width: 100%; text-align: center; }
+            .header-row { flex-direction: column; align-items: stretch; text-align: center; }
+            .risks-grid { grid-template-columns: 1fr; }
+            .page-intro-section { padding: 20px 0; }
+            .intro-text h1 { font-size: 1.6rem; }
+        }
+
+
+        /* ===== CTA SECTION CSS ===== */
+
+.cta-section {
+    padding: 40px 0 60px 0;
+}
+
+.cta-section h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.cta-box {
+    background: var(--bg-white);
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+}
+
+.cta-desc {
+    color: var(--text-light);
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.cta-link {
+    display: inline-block;
+    background: var(--bg-gray);
+    padding: 15px 25px;
+    border-radius: var(--radius-sm);
+    transition: background 0.3s;
+    text-decoration: none;
+    color: inherit; /* رنگ متن را از رنگ والد می‌گیرد */
+}
+
+.cta-link:hover {
+    background: #e5e7eb; /* رنگ تیره‌تر برای حالت هاور */
+}
+
+.cta-link i {
+    font-size: 2rem;
+    color: var(--primary-dark);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.cta-link span {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* استایل برای بخش بروشور (جدید) */
+.catalog-item {
+    display: block; /* برای اینکه در خط جدید قرار بگیرد */
+    margin-top: 20px;
+    color: var(--primary-dark);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.catalog-item:hover {
+    color: #0D47A1; /* رنگ روشن‌تر هنگام هاور */
+}
+
+.catalog-item i {
+    margin-left: 8px; /* فاصله آیکون از متن */
+}
+
+/* ===== RESPONSIVE (واکنش‌گرایی) ===== */
+@media (max-width: 768px) {
+    .cta-box {
+        padding: 30px 20px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <div class="logo-text">آتیه سازان <span>امید زندگی</span></div>
+            </div>
+            <nav class="nav" aria-label="منوی اصلی">
+                <a href="index.html">صفحه اصلی</a>
+                <a href="#contact">درباره ما</a>
+                <a href="#contact">تماس با ما</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="btn-primary">صدور آنلاین</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN (SIDEBAR + CONTENT) -->
+    <main class="container">
+        
+        <!-- BREADCRUMB -->
+        <div class="breadcrumb">
+            <a href="index.html">صفحه اصلی</a> / <a href="صفحه بیمه اتش سوزی.html">بیمه‌ها</a> / <a href="بیمه تچیزات الکترونیک.html">بیمه تجهیزات الکترونیک</a> / <span>بیمه موبایل و تبلت</span>
+        </div>
+
+        <!-- INTRO SECTION -->
+        <section class="page-intro-section">
+            <div class="container">
+                <div class="intro-grid">
+                    <div class="intro-image">
+                        <!-- جایگزین عکس نقاشی شده در تصویر -->
+                        <img src="بیمه-موبایل-و-تبلت_compressed.avif" alt="مردی روی نیمکت در حال کار با گوشی">
+                    </div>
+                    <div class="intro-text">
+                        <h1>بیمه موبایل و تبلت</h1>
+                        <p>تا به حال برایتان پیش آمده است که موبایل یا تبلت دارای سیم کارت شما به دلیل مشکلاتی مانند نوسانات برق دچار آسیب شده باشد و یا به دلیل آب‌خوردگی و ورود رطوبت، کیفیت خود را از دست داده و مانند قبل کار نکند و یا سرقت، حریق و سایر بلایای طبیعی باعث از بین رفتن موبایل یا تبلت‌تان شود؟</p>
+                        <p>بیمه موبایل و تبلت یکی از راه‌های مطمئن برای جلوگیری از ضررهای مالی وارد شده به این وسایل به حساب می‌آید.</p>
+                        <h2>بیمه موبایل چیست؟</h2>
+                        <p>بیمه موبایل و تبلت یکی از زیرمجموعه‌های بیمه مهندسی سامان است که هزینه خسارات ناگهانی وارد شده بر تلفن و تبلت را در پرداخت می‌کند. آن هم در شرایط اقتصادی این روزها که خرید لوازم دیجیتال تا حد زیادی سخت و چالش برانگیز است.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING SECTION -->
+        <div class="main-grid">
+            <aside class="sidebar" aria-label="دسته‌بندی بیمه‌ها">
+                <h3>دسته‌بندی‌ها</h3>
+                <a href="#" class="menu-item active">طرح‌های بیمه موبایل و تبلت-طرح سامان</a>
+            </aside>
+
+            <section class="content-area">
+                <div class="subcategory-section">
+                    <h2>بیمه موبایل شامل چه طرح‌هایی است؟</h2>
+                    <p class="section-desc">بیمه گوشی سامان شامل سه طرح زیبا پلاس، زیبا مکس و زیبا پرو می‌باشد. که هر سه به شکل آنلاین و حضوری قابل دریافت هستند. در ادامه هر یک از این سه طرح را به اختصار توضیح می‌دهیم:</p>
+                    
+                    <div class="plans-grid">
+                        
+                        <!-- BOX: iPhone Plan -->
+                        <div class="insurance-card">
+                            <div class="top-badge">طرح ویژه آیفون</div>
+                            <div class="card-header">
+                                <div class="header-row">
+                                    <div class="title-text">مناسب موبایل <span>iPhone 17</span></div>
+                                    <div class="desc-text">درصد فرانشیز <br> <span class="price-large">۲۵%</span></div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="desc-text">سقف تعهد (حداکثر)</div>
+                                    <div class="price-large">۲,۰۰۰,۰۰۰,۰۰۰ ریال</div>
+                                </div>
+                                <div class="price-box">
+                                    <button class="buy-btn" aria-label="خرید بیمه">خرید بیمه</button>
+                                </div>
+                            </div>
+                            <div class="details-toggle-container">
+                                <button class="details-toggle-btn" data-target="details1" aria-expanded="false">بستن جزئیات</button>
+                            </div>
+                            <div class="card-details" id="details1" role="region" aria-label="جزئیات بیمه آیفون">
+                                <div class="section-title">پوشش‌های موبایل و تبلت دارای سیم کارت</div>
+                                <div class="risks-grid">
+                                    <div class="risk-item">آب‌دیدگی و نم زدگی</div>
+                                    <div class="risk-item">نوسان برق و القا الکتریکی</div>
+                                    <div class="risk-item">ضربه خوردگی</div>
+                                    
+                                    <div class="risk-item">شکست</div>
+                                    <div class="risk-item">آتش سوزی</div>
+                                    <div class="risk-item">انفجار</div>
+                                    
+                                    <div class="risk-item">سیل و طوفان</div>
+                                    <div class="risk-item">سرقت</div>
+                                    <div class="risk-item">سرقت با شکست حرز</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOX: 50 Million Plan -->
+                        <div class="insurance-card">
+                            <div class="top-badge">سقف تعهد ۵۰ میلیون تومان</div>
+                            <div class="card-header">
+                                <div class="header-row">
+                                    <div class="title-text">مناسب همه گوشی‌ها <span>(طرح دانشجویی)</span></div>
+                                    <div class="discount-badge">۵۵% تخفیف</div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="desc-text">سقف تعهد:</div>
+                                    <div class="price-large">۵۰۰,۰۰۰,۰۰۰ ریال</div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="desc-text">حق بیمه سالانه:</div>
+                                    <div class="price-large">۳,۸۵۰,۰۰۰ ریال</div>
+                                </div>
+                                <div class="price-box">
+                                    <button class="buy-btn" aria-label="خرید بیمه">خرید بیمه</button>
+                                </div>
+                            </div>
+                            <div class="details-toggle-container">
+                                <button class="details-toggle-btn" data-target="details2" aria-expanded="false">بستن جزئیات</button>
+                            </div>
+                            <div class="card-details" id="details2" role="region" aria-label="جزئیات بیمه ۵۰ میلیون">
+                                <div class="section-title">پوشش‌های موبایل و تبلت دارای سیم کارت</div>
+                                <div class="risks-grid">
+                                    <div class="risk-item">آب‌دیدگی و نم زدگی</div>
+                                    <div class="risk-item">نوسان برق و القا الکتریکی</div>
+                                    <div class="risk-item">ضربه خوردگی</div>
+                                    
+                                    <div class="risk-item">شکست</div>
+                                    <div class="risk-item">آتش سوزی</div>
+                                    <div class="risk-item">انفجار</div>
+                                    
+                                    <div class="risk-item">سیل و طوفان</div>
+                                    <div class="risk-item">سرقت</div>
+                                    <div class="risk-item">سرقت با شکست حرز</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOX: 30 Million Plan -->
+                        <div class="insurance-card">
+                            <div class="top-badge">سقف تعهد ۳۰ میلیون تومان</div>
+                            <div class="card-header">
+                                <div class="header-row">
+                                    <div class="title-text">مناسب همه گوشی‌ها</div>
+                                    <div class="desc-text">سقف تعهد:</div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="price-large">۳۰۰,۰۰۰,۰۰۰ ریال</div>
+                                    <div class="desc-text">حق بیمه سالانه:</div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="price-large">۲,۹۰۰,۰۰۰ ریال</div>
+                                    <button class="buy-btn" aria-label="خرید بیمه">خرید بیمه</button>
+                                </div>
+                            </div>
+                            <div class="details-toggle-container">
+                                <button class="details-toggle-btn" data-target="details3" aria-expanded="false">بستن جزئیات</button>
+                            </div>
+                            <div class="card-details" id="details3" role="region" aria-label="جزئیات بیمه ۳۰ میلیون">
+                                <div class="section-title">پوشش‌های موبایل و تبلت دارای سیم کارت</div>
+                                <div class="risks-grid">
+                                    <div class="risk-item">آب‌دیدگی و نم زدگی</div>
+                                    <div class="risk-item">نوسان برق و القا الکتریکی</div>
+                                    <div class="risk-item">ضربه خوردگی</div>
+                                    
+                                    <div class="risk-item">شکست</div>
+                                    <div class="risk-item">آتش سوزی</div>
+                                    <div class="risk-item">انفجار</div>
+                                    
+                                    <div class="risk-item">سیل و طوفان</div>
+                                    <div class="risk-item">سرقت</div>
+                                    <div class="risk-item">سرقت با شکست حرز</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOX: 30-50 Million Plan -->
+                        <div class="insurance-card">
+                            <div class="top-badge">سقف تعهد از ۳۰ الی ۵۰ میلیون تومان</div>
+                            <div class="card-header">
+                                <div class="header-row">
+                                    <div class="title-text">مناسب همه گوشی‌ها</div>
+                                    <div class="desc-text">سقف تعهد:</div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="price-large">۵۰۰,۰۰۰,۰۰۰ ریال</div>
+                                    <div class="desc-text">حق بیمه سالانه:</div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="price-large">۷,۵۰۰,۰۰۰ ریال</div>
+                                    <button class="buy-btn" aria-label="خرید بیمه">خرید بیمه</button>
+                                </div>
+                            </div>
+                            <div class="details-toggle-container">
+                                <button class="details-toggle-btn" data-target="details4" aria-expanded="false">بستن جزئیات</button>
+                            </div>
+                            <div class="card-details" id="details4" role="region" aria-label="جزئیات بیمه ۳۰ تا ۵۰ میلیون">
+                                <div class="section-title">پوشش‌های موبایل و تبلت دارای سیم کارت</div>
+                                <div class="risks-grid">
+                                    <div class="risk-item">آب‌دیدگی و نم زدگی</div>
+                                    <div class="risk-item">نوسان برق و القا الکتریکی</div>
+                                    <div class="risk-item">ضربه خوردگی</div>
+                                    
+                                    <div class="risk-item">شکست</div>
+                                    <div class="risk-item">آتش سوزی</div>
+                                    <div class="risk-item">انفجار</div>
+                                    
+                                    <div class="risk-item">سیل و طوفان</div>
+                                    <div class="risk-item">سرقت</div>
+                                    <div class="risk-item">سرقت با شکست حرز</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOX: 50-100 Million Plan -->
+                        <div class="insurance-card">
+                            <div class="top-badge">سقف تعهد از ۵۰ الی ۱۰۰ میلیون تومان</div>
+                            <div class="card-header">
+                                <div class="header-row">
+                                    <div class="title-text">مناسب همه گوشی‌ها</div>
+                                    <div class="desc-text">سقف تعهد:</div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="price-large">۱,۰۰۰,۰۰۰,۰۰۰ ریال</div>
+                                    <div class="desc-text">حق بیمه سالانه:</div>
+                                </div>
+                                <div class="header-row">
+                                    <div class="price-large">۱۴,۳۰۰,۰۰۰ ریال</div>
+                                    <button class="buy-btn" aria-label="خرید بیمه">خرید بیمه</button>
+                                </div>
+                            </div>
+                            <div class="details-toggle-container">
+                                <button class="details-toggle-btn" data-target="details5" aria-expanded="false">بستن جزئیات</button>
+                            </div>
+                            <div class="card-details" id="details5" role="region" aria-label="جزئیات بیمه ۵۰ تا ۱۰۰ میلیون">
+                                <div class="section-title">پوشش‌های موبایل و تبلت دارای سیم کارت</div>
+                                <div class="risks-grid">
+                                    <div class="risk-item">آب‌دیدگی و نم زدگی</div>
+                                    <div class="risk-item">نوسان برق و القا الکتریکی</div>
+                                    <div class="risk-item">ضربه خوردگی</div>
+                                    
+                                    <div class="risk-item">شکست</div>
+                                    <div class="risk-item">آتش سوزی</div>
+                                    <div class="risk-item">انفجار</div>
+                                    
+                                    <div class="risk-item">سیل و طوفان</div>
+                                    <div class="risk-item">سرقت</div>
+                                    <div class="risk-item">سرقت با شکست حرز</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> <!-- End Plans Grid -->
+
+                    <!-- ===== COMMITMENTS SECTION ===== -->
+                    <div class="commitments-section">
+                        <div class="commitments-header">
+                            <h3>تعهدات بیمه‌گر</h3>
+                            <p>خدمات بیمه‌ای و مسئولیت بیمه‌گر در قبال خسارات وارده به تجهیزات و دستگاه‌های بیمه شده تحت این بیمه نامه به موارد ذیل محدود بوده و شامل حالتی دیگر نخواهد بود:</p>
+                        </div>
+                        <div class="commitments-grid">
+                            <div class="commitment-card">
+                                <div class="icon">📄</div>
+                                <p><span class="bold">جبران خسارت کلی (Total Loss):</span> تجهیزاتی که مطابق نظر مراکز تخصصی و معتبر خدمات فنی تجهیزات الکترونیک شرکت بیمه سامان، قابل تعمیر نمی‌باشند.</p>
+                            </div>
+                            <div class="commitment-card">
+                                <div class="icon">🛠️</div>
+                                <p><span class="bold">جبران هزینه‌های تحمیل شده به بیمه گذار</span> جهت تعمیر دستگاه آسیب دیده شامل هزینه تأمین قطعات لازم و هزینه دستمزد مرکز تعمیرات.</p>
+                            </div>
+                            <div class="commitment-card">
+                                <div class="icon">💰</div>
+                                <p>بیمه‌گر در دوره تسری بیمه نامه فوق، صرفاً یک نوبت بابت هزینه تعمیرات انجام شده و خسارت آن تا حداکثر ۱۰ روز کاری پرداخت خواهد نمود.</p>
+                            </div>
+                            <div class="commitment-card">
+                                <div class="icon">💬</div>
+                                <p><span class="bold">سقف تعهد بیمه گر در زمان بروز خسارت</span> احتمالی به شرح زیر است:<br>
+                                ۱- برای سرمایه تا ۱۰۰ میلیون تومان: حداکثر ۱۰۰ میلیون تومان.<br>
+                                ۲- برای سرمایه تا ۲۰۰ میلیون تومان: حداکثر ۱۵۰ میلیون تومان.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== ADVANTAGES SECTION ===== -->
+                    <div class="advantages-section">
+                        <h3>مزایای بیمه موبایل و تبلت سامان</h3>
+                        <p class="sub-text">خرید بیمه تلفن همراه سامان مزایای متعددی دارد که بعضی از مهم‌ترین آنها شامل موارد زیر می‌شود:</p>
+                        <div class="advantages-grid">
+                            <div class="advantage-item">
+                                <div class="icon-circle">⏱️</div>
+                                <p>از تصمیم به خرید تا دریافت بیمه‌نامه کمتر از <span class="highlight">۵ دقیقه</span> طول می‌کشد.</p>
+                            </div>
+                            <div class="advantage-item">
+                                <div class="icon-circle">📅</div>
+                                <p>بیمه موبایل سامان کمترین فرانشیز در ایران را دارد و خسارت آن تا حداکثر <span class="highlight">۱۰ روز کاری</span> پرداخت می‌شود.</p>
+                            </div>
+                            <div class="advantage-item">
+                                <div class="icon-circle">🛡️</div>
+                                <p>با خرید این طرح، پوشش کامل بیمه‌ای دارید و در صورت آسیب‌دیدگی وسایل الکتریکی خود، خسارت آنها را با <span class="highlight">بالاترین سقف تعهدات</span> در کل کشور دریافت خواهید کرد.</p>
+                            </div>
+                            <div class="advantage-item">
+                                <div class="icon-circle">👤</div>
+                                <p>ثبت خسارت و تشکیل پرونده به <span class="highlight">مراجعه حضوری نیاز ندارد</span>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+                         <div class="cta-section">
+                    <h2>خرید بیمه عمر مبتنی بر طلا سامان</h2>
+                    <div class="cta-box">
+                        <p class="cta-desc">
+                            با تکمیل فرم مشاوره، کارشناسان مجرب بیمه سامان در کوتاه‌ترین زمان با شما تماس خواهند گرفت و راهنمایی‌های لازم را برای انتخاب و خرید بیمه عمر مبتنی بر طلا در اختیار شما قرار خواهند داد.
+                        </p>
+                        <a href="tel:09177971462" class="cta-link">
+                            <i class="fas fa-headset"></i>
+                            <span>درخواست مشاوره تخصصی</span>
+                        </a>
+        
+                    </div>
+                </div>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>آتیه سازان امید زندگی</h4>
+                    <p>
+                        ارائه خدمات بیمه‌ای متنوع و با کیفیت به اشخاص حقیقی و حقوقی با رویکرد نوآورانه، ماموریت ما در راه رسیدن به آرمان و چشم‌انداز آتیه سازان امید زندگی است.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="#">انواع بیمه</a></li>
+                        <li><a href="#">انتقادات و نارضایتی‌ها</a></li>
+                        <li><a href="#">اخبار آتیه سازان</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>لینک‌های مفید</h4>
+                    <ul>
+                        <li><a href="#">مراکز درمانی طرف قرارداد</a></li>
+                        <li><a href="#">استعلام بیمه از بیمه مرکزی</a></li>
+                        <li><a href="#">فرصت‌های شغلی</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul style="font-size:0.9rem; color:#b0b0b0;">
+                        <li>📍 بندرعباس، حدفاصل قدس و مرادی، نبش رضوان چهار، ساختمان مشیر، طبقه 4</li>
+                        <li>📞 09177971462</li>
+                        <li>📧 as.m7.nazaribajgan@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© ۱۴۰۵ آتیه سازان امید زندگی ۲۷۹۷. تمامی حقوق محفوظ است.</div>
+                <div>
+                    <a href="#" style="color:#b0b0b0; margin-left:15px;">نقشه سایت</a>
+                    <a href="#" style="color:#b0b0b0;">حریم خصوصی</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JQUERY SCRIPT -->
+    <script>
+        $(document).ready(function() {
+            $(".details-toggle-btn").click(function() {
+                var $btn = $(this);
+                var targetId = "#" + $btn.data("target");
+                var $details = $(targetId);
+                var $card = $btn.closest(".insurance-card");
+                
+                $details.slideToggle(300, function() {
+                    var isVisible = $details.is(":visible");
+                    $btn.text(isVisible ? "بستن جزئیات" : "مشاهده جزئیات");
+                    $btn.attr("aria-expanded", isVisible);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
