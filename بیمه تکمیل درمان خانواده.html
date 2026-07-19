@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa-IR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بیمه تکمیلی درمان خانواده و انفرادی سامان</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-color: #0D47A1;
+            --primary-light: #1976D2;
+            --primary-dark: #0A2F6E;
+            --secondary-color: #FF8F00;
+            --text-color: #333333;
+            --bg-light: #F5F7FA;
+            --bg-white: #FFFFFF;
+            --border-color: #E0E0E0;
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.1);
+            --red-color: #d60000;
+            
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-gray: #f3f4f6;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+            line-height: 1.7;
+            direction: rtl;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background-color: var(--primary-light); }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-soft);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-text { font-size: 1.2rem; font-weight: 700; color: var(--primary-color); }
+        .logo-text span { color: var(--secondary-color); }
+        .nav { display: flex; gap: 25px; }
+        .nav a { font-size: 0.95rem; color: var(--text-color); transition: color 0.2s; }
+        .nav a:hover { color: var(--primary-color); }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .breadcrumb a:hover { color: var(--secondary-color); }
+        .breadcrumb span { color: var(--text-color); }
+
+        /* ===== INTRO SECTION ===== */
+        .intro-section {
+            padding: 20px 0 40px 0;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .intro-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-medium);
+            overflow: hidden;
+            background: #e0f2f1; /* جایگزین عکس نقاشی */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* شبیه ساز عکس نقاشی */
+        .css-painting-placeholder {
+            text-align: center;
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+        }
+        .css-painting-placeholder i { font-size: 5rem; margin-bottom: 15px; }
+
+        .intro-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .intro-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .intro-desc {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* ===== ADVANTAGE FEATURE SECTION (تصاویر 7، 8، 9) ===== */
+        .feature-grid-section {
+            padding: 40px 0 60px 0;
+        }
+        .feature-grid-section h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+        .feature-grid-section p.main-desc {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .feature-card-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .feature-row {
+            display: flex;
+            align-items: center;
+            background: var(--bg-white);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            gap: 30px;
+            position: relative;
+        }
+        .feature-row.right-img { flex-direction: row-reverse; text-align: left; }
+        .feature-row.right-img .feature-text { text-align: right; }
+        .feature-row.left-img { flex-direction: row; text-align: right; }
+
+        .feature-img-box {
+            flex: 0 0 200px;
+            height: 160px;
+            background: var(--bg-gray);
+            border-radius: var(--radius-sm);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-dark);
+            font-size: 3rem;
+            overflow: hidden;
+        }
+        .feature-img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .feature-text { flex: 1; }
+        .feature-text h3 { font-weight: 700; margin-bottom: 10px; font-size: 1.2rem; }
+        .feature-text p { color: var(--text-light); line-height: 1.6; }
+
+        /* ===== TABLES SECTION ===== */
+        .tables-section {
+            padding: 40px 0;
+            background-color: var(--bg-white);
+        }
+        .tables-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-soft);
+            border-radius: var(--radius-sm);
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        .custom-table th {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 700;
+            border-left: 1px solid rgba(255,255,255,0.2);
+        }
+        .custom-table th:last-child { border-left: none; }
+
+        .custom-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            color: var(--text-color);
+        }
+
+        .custom-table tr:nth-child(even) { background-color: #fafbfc; }
+        .custom-table tr:last-child td { border-bottom: none; }
+        .custom-table td:not(:last-child) { border-left: 1px solid #e5e7eb; }
+
+        /* لاین های افقی جدا کننده */
+        .custom-table td { position: relative; }
+        .custom-table td:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0; top: 10%; height: 80%; width: 1px; background: #d1d5db;
+        }
+
+        .age-table-header {
+            background-color: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: 700;
+            margin-top: 30px;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+        }
+
+        /* ===== COVERAGE TEXT SECTION ===== */
+        .coverage-text-section {
+            padding: 40px 0;
+        }
+        .coverage-text-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+        .coverage-text-section p.main-desc {
+            text-align: center;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
+
+        .text-block-wrapper {
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .cover-list-item {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        .cover-list-item:last-child { border: none; margin-bottom: 0; padding-bottom: 0; }
+        
+        .cover-list-item h4 { font-weight: 700; color: var(--primary-dark); margin-bottom: 10px; font-size: 1.1rem; }
+        .cover-list-item p, .cover-list-item ul { color: var(--text-light); font-size: 0.95rem; }
+        .cover-list-item ul { padding-right: 20px; list-style-type: disc; margin-top: 5px; }
+        .cover-list-item ul li { margin-bottom: 5px; }
+
+        /* ===== EXCEPTIONS SECTION ===== */
+        .exceptions-section {
+            padding: 40px 0 60px 0;
+        }
+        .exceptions-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+        .exceptions-section p.desc {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .exceptions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .exception-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            transition: background 0.3s;
+        }
+        .exception-item:hover { background: var(--bg-gray); }
+
+        .exception-icon {
+            flex-shrink: 0;
+            width: 40px; height: 40px;
+            background: var(--primary-dark);
+            color: white;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+        .exception-text { font-size: 0.95rem; color: var(--text-color); line-height: 1.6; }
+
+        /* ===== BUY SECTION ===== */
+        .buy-section {
+            padding: 40px 0 80px 0;
+        }
+        .buy-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+
+        .buy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .buy-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .buy-content h3 { font-size: 1.5rem; color: var(--primary-dark); }
+        .buy-content p { color: var(--text-light); text-align: justify; }
+        
+        .buy-image-wrapper {
+            width: 100%; height: 350px;
+            background: #e0f7fa;
+            border-radius: var(--radius-lg);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 4rem; color: var(--primary-color);
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #1A2332;
+            color: #b0b0b0;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-col p { font-size: 0.9rem; line-height: 1.8; color: #b0b0b0; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #b0b0b0; transition: all 0.2s; font-size: 0.9rem; }
+        .footer-col ul li a:hover { color: white; padding-right: 5px; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .intro-grid { grid-template-columns: 1fr; text-align: center; }
+            .intro-content { align-items: center; }
+            .intro-desc { text-align: center; }
+            
+            .buy-grid { grid-template-columns: 1fr; }
+            .buy-image-wrapper { order: -1; }
+            
+            .exceptions-grid { grid-template-columns: 1fr; }
+            
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .nav { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .intro-title { font-size: 1.8rem; }
+            
+            .feature-row { flex-direction: column !important; text-align: center !important; padding: 20px; }
+            .feature-row.right-img .feature-text { text-align: center; }
+            .feature-img-box { width: 100%; height: 180px; }
+            
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <div class="logo-text">آتیه سازان <span>امید زندگی</span></div>
+            </div>
+            <nav class="nav" aria-label="منوی اصلی">
+                <a href="index.html">صفحه اصلی</a>
+                <a href="#contact">درباره ما</a>
+                <a href="#contact">تماس با ما</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="btn-primary">صدور آنلاین</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container">
+        
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">صفحه اصلی</a> / 
+            <a href="صفحه بیمه اتش سوزی.html">بیمه‌ها</a> / 
+            <a href="بیمه درمانی.html">بیمه درمان</a> / 
+            <span>بیمه تکمیلی درمان خانواده</span>
+        </div>
+
+        <!-- Intro Section -->
+        <section class="intro-section">
+            <div class="intro-grid">
+                <div class="intro-image-wrapper">
+                    <div class="css-painting-placeholder">
+                        <i class="fas fa-user-md"></i>
+                        <div>تصویر هنری (نقاشی پزشک و بیمار)</div>
+                    </div>
+                </div>
+                <div class="intro-content">
+                    <h1 class="intro-title">بیمه تکمیلی درمان خانواده</h1>
+                    <p class="intro-desc">
+                        بیمه تکمیلی خانواده و انفرادی راهی مطمئن برای کاهش نگرانی‌های مالی مرتبط با هزینه‌های درمانی است. این نوع بیمه با ارائه پوشش‌های گسترده، به شما این امکان را می‌دهد که در شرایط اضطراری یا خیالی آسوده اقدام کنید و هزینه‌های پزشکی خود را کاهش دهید.
+                    </p>
+                    <p class="intro-desc">
+                        طرح‌های متنوعی برای بیمه تکمیلی درمان شرکت بیمه سامان ارائه شده که بر اساس نیازها و بودجه شما ایجاد شدند که می‌توان گفت خرید بیمه تکمیلی خانواده (انفرادی) گزینه‌ای ایده‌آل برای تضمین سلامت و رفاه شما و عزیزانتان است.
+                    </p>
+                    <h3 style="color:var(--primary-dark); margin-top:10px;">بیمه تکمیلی خانواده (انفرادی) چیست؟</h3>
+                    <p class="intro-desc">
+                        بیمه درمان خانواده (انفرادی) برای کمک به پرداخت هزینه‌های درمانی طراحی شدند که این خدمات بیمه‌ای به شما کمک می‌کند تا هزینه‌های سنگین درمانی را به راحتی مدیریت کنید. این بیمه مکمل بیمه پایه شماست و پوشش‌هایی را ارائه می‌دهد که بیمه‌های پایه به‌تنهایی قادر به تأمین آن‌ها نیستند.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Table Section (Levels) -->
+        <section class="tables-section">
+            <h2>بیمه تکمیلی درمان خانواده</h2>
+            
+            <div class="table-responsive">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>پوشش‌ها</th>
+                            <th>طرح پایه</th>
+                            <th>سطح ۱</th>
+                            <th>سطح ۲</th>
+                            <th>سطح ۳</th>
+                            <th>سطح ۴</th>
+                            <th>سطح ۵</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>جبران هزینه‌های بستری و جراحی عمومی</td>
+                            <td>۵۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۵۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۷۵۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱,۰۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱,۲۵۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱,۵۵۰,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                        <tr>
+                            <td>جبران هزینه‌های اعمال جراحی تخصصی</td>
+                            <td>۱,۰۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱,۰۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱,۵۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۲,۰۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۲,۵۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۳,۰۰۰,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                        <tr>
+                            <td>جبران هزینه‌های آمبولانس (شهری و بین شهری)</td>
+                            <td>۱۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۳,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۷,۰۰۰,۰۰۰ ریال</td>
+                            <td>۲۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۲۵,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                        <tr>
+                            <td>جبران هزینه‌های زایمان (سزارین یا طبیعی)</td>
+                            <td>-</td>
+                            <td>۸۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۲۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۵۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۲۰۰,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                        <tr>
+                            <td>جبران هزینه‌های تست‌های غربالگری جنین</td>
+                            <td>-</td>
+                            <td>۴۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۵۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۶۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۷۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۸۰,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                         <tr>
+                            <td>جراحی‌های مرتبط با درمان نازایی و ناباروری</td>
+                            <td>-</td>
+                            <td>۶۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۷۵,۰۰۰,۰۰۰ ریال</td>
+                            <td>۹۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۲۰,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>پوشش‌ها</th>
+                            <th>طرح پایه</th>
+                            <th>سطح ۱</th>
+                            <th>سطح ۲</th>
+                            <th>سطح ۳</th>
+                            <th>سطح ۴</th>
+                            <th>سطح ۵</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>پاراکلینیک گروه دوم</td>
+                            <td>-</td>
+                            <td>۵۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۷۵,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۲۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۵۰,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                        <tr>
+                            <td>جراحی‌های مجاز سرپایی</td>
+                            <td>-</td>
+                            <td>۵۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۷۵,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۲۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۵۰,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                         <tr>
+                            <td>خدمات آزمایشات تشخیصی - پزشکی</td>
+                            <td>-</td>
+                            <td>۵۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۷۵,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۲۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۵۰,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                        <tr>
+                            <td>جبران جراحی مربوط به رفع عیوب انکساری (دو چشم)</td>
+                            <td>-</td>
+                            <td>۸۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۰۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۲۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۵۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۸۰,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                        <tr>
+                            <td>جبران هزینه‌های ویزیت دارو و خدمات اورژانس</td>
+                            <td>-</td>
+                            <td>۲۵,۰۰۰,۰۰۰ ریال</td>
+                            <td>۳۵,۰۰۰,۰۰۰ ریال</td>
+                            <td>۴۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۵۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۶۰,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                        <tr>
+                            <td>هزینه‌های سرپایی یا بستری دندان پزشکی و جراحی لثه</td>
+                            <td>-</td>
+                            <td>۳۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۴۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۵۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۶۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۸۰,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                        <tr>
+                            <td>جبران هزینه‌های فیزیوتراپی، گفتاردرمانی و کاردرمانی</td>
+                            <td>-</td>
+                            <td>۲۵,۰۰۰,۰۰۰ ریال</td>
+                            <td>۳۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۴۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۵۰,۰۰۰,۰۰۰ ریال</td>
+                            <td>۷۰,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Tables Section (Ages) -->
+        <section class="tables-section" style="padding-top:0;">
+            <div class="age-table-header">بازه سنی ۰ تا ۶۰ سال</div>
+            <div class="table-responsive" style="border-radius:0 0 var(--radius-sm) var(--radius-sm); margin-top:0;">
+                <table class="custom-table">
+                    <tbody>
+                        <tr>
+                            <td>حق بیمه با فرانشیز ۳۰٪ (سالانه)</td>
+                            <td>۳۵,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۲۷,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۴۱,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۵۵,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۶۱,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۸۳,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                        <tr>
+                            <td>حق بیمه با فرانشیز ۰٪ (سالانه)</td>
+                            <td>۴۲,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۵۲,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۶۹,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۸۶,۰۰۰,۰۰۰ ریال</td>
+                            <td>۱۹۳,۰۰۰,۰۰۰ ریال</td>
+                            <td>۲۱۹,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="age-table-header">بازه سنی ۶۱ تا ۷۰ سال</div>
+            <div class="table-responsive" style="border-radius:0 0 var(--radius-sm) var(--radius-sm); margin-top:0;">
+                <table class="custom-table">
+                    <tbody>
+                        <tr>
+                            <td>حق بیمه با فرانشیز ۳۰٪ (سالانه)</td>
+                            <td>۵۲,۵۰۰,۰۰۰ ریال</td>
+                            <td>۱۹۰,۵۰۰,۰۰۰ ریال</td>
+                            <td>۲۱۱,۵۰۰,۰۰۰ ریال</td>
+                            <td>۲۳۲,۵۰۰,۰۰۰ ریال</td>
+                            <td>۲۴۱,۵۰۰,۰۰۰ ریال</td>
+                            <td>۲۷۴,۵۰۰,۰۰۰ ریال</td>
+                        </tr>
+                        <tr>
+                            <td>حق بیمه با فرانشیز ۰٪ (سالانه)</td>
+                            <td>۶۳,۰۰۰,۰۰۰ ریال</td>
+                            <td>۲۲۸,۰۰۰,۰۰۰ ریال</td>
+                            <td>۲۵۳,۰۰۰,۰۰۰ ریال</td>
+                            <td>۲۷۹,۰۰۰,۰۰۰ ریال</td>
+                            <td>۲۸۹,۰۰۰,۰۰۰ ریال</td>
+                            <td>۳۲۸,۵۰۰,۰۰۰ ریال</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="age-table-header">بازه سنی ۷۱ تا ۷۵ سال (مشتریان وفادار)</div>
+            <div class="table-responsive" style="border-radius:0 0 var(--radius-sm) var(--radius-sm); margin-top:0;">
+                <table class="custom-table">
+                    <tbody>
+                        <tr>
+                            <td>حق بیمه با فرانشیز ۳۰٪ (سالانه)</td>
+                            <td>۱۰۵,۰۰۰,۰۰۰ ریال</td>
+                            <td>۳۸۱,۰۰۰,۰۰۰ ریال</td>
+                            <td>۴۲۳,۰۰۰,۰۰۰ ریال</td>
+                            <td>۴۶۵,۰۰۰,۰۰۰ ریال</td>
+                            <td>۴۸۳,۰۰۰,۰۰۰ ریال</td>
+                            <td>۵۴۹,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                        <tr>
+                            <td>حق بیمه با فرانشیز ۰٪ (سالانه)</td>
+                            <td>۱۲۶,۰۰۰,۰۰۰ ریال</td>
+                            <td>۴۵۶,۰۰۰,۰۰۰ ریال</td>
+                            <td>۵۰۷,۰۰۰,۰۰۰ ریال</td>
+                            <td>۵۵۸,۰۰۰,۰۰۰ ریال</td>
+                            <td>۵۷۹,۰۰۰,۰۰۰ ریال</td>
+                            <td>۶۵۷,۰۰۰,۰۰۰ ریال</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Coverage Text Section -->
+        <section class="coverage-text-section">
+            <h2>پوشش‌های بیمه تکمیلی درمان خانواده سامان</h2>
+            <p class="main-desc">بیمه تکمیلی سامان برای افراد و خانواده‌ها پوشش‌های جامعی را فراهم می‌کند تا در برابر هزینه‌های درمانی نگرانی نداشته باشید. هزینه بیمه تکمیلی انفرادی سامان نیز با توجه به طرح انتخابی شما، به شکلی مقرون‌به‌صرفه طراحی شده است تا از لحاظ مالی نیز برای شما مناسب باشد.</p>
+            
+            <div class="text-block-wrapper">
+                <div class="cover-list-item">
+                    <h4>پوشش بستری:</h4>
+                    <p>جبران هزینه‌های بستری و جراحی در بیمارستان و مراکز جراحی محدود و Day Care.</p>
+                    <p><small>تبصره: اعمال جراحی Day Care به جراحی‌هایی اطلاق می‌شود که مدت زمان مورد نیاز برای مراقبت‌های بعد از عمل در مرکز درمانی، کمتر از یک روز باشد. هزینه همراه افراد زیر ۱۸ سال و بالاتر از ۷۰ سال (در بیمارستان‌ها).</small></p>
+                </div>
+                
+                <div class="cover-list-item">
+                    <h4>جراحی عمومی:</h4>
+                    <p>جبران هزینه‌های اعمال جراحی مهم شامل سرطان، قلب، مغز و اعصاب مرکزی، نخاع، دیسک ستون فقرات، کاتاناکت، پیوند ریه، پیوند کبد، پیوند کلیه، پیوند مغز استخوان، شیمی‌درمانی، رادیوتراپی و آنژیوپلاستی عروق کرونر و عروق داخل مغز.</p>
+                </div>
+
+                <div class="cover-list-item">
+                    <h4>جراحی‌های تخصصی:</h4>
+                    <p>هزینه آمبولانس درصورتی که بیمار بستری شود یا طبق دستور پزشک نیاز به انتقال داشته باشد.</p>
+                </div>
+
+                <div class="cover-list-item">
+                    <h4>اورژانس:</h4>
+                    <p>جبران هزینه آمبولانس در داخل شهر و بین شهری.</p>
+                </div>
+
+                <div class="cover-list-item">
+                    <h4>زایمان:</h4>
+                    <p>جبران هزینه‌های زایمان اعم از طبیعی و سزارین.</p>
+                </div>
+
+                <div class="cover-list-item">
+                    <h4>پاراکلینیک:</h4>
+                    <p>جبران هزینه انواع رادیوگرافی، آنژیوگرافی عروق محیطی، آنژیو گرافی چشم، سونوگرافی، ماموگرافی و انواع اسکن، ام آر آی پزشکی هسته ای (شامل اسکن هسته ای و درمان رادیوایزوتوپ) و دانسیتومتری.</p>
+                    <ul>
+                        <li><strong>پاراکلینیک ۲:</strong> جبران هزینه انواع اندوسکوپی و خدمات تشخیصی قلبی و عروقی شامل انواع الکتروکاردیوگرافی (نوار قلب)، انواع اکوکاردیوگرافی، انواع هولتر مانیتورینگ، تست ورزش، آنالیز پیس میکر، EECP، تیلت تست، خدمات تشخیصی تنفسی شامل (اسپیرو متری و PFT)، خدمات تشخیصی الکترو میلو گرافی و هدایت عصبی (EMG NCV)، الکتروانسفالو گرافی (EEG)، خدمات تشخیصی پورودینامیک (نوارمثانه)، خدمات تشخیصی و پرتو پزشکی چشم مانند اپتومتری، بریمتری، بیومتری و بتاکم، شنوایی سنجی (انواع ادیومتری).</li>
+                    </ul>
+                </div>
+
+                <div class="cover-list-item">
+                    <h4>سایر پاراکلینیک‌ها:</h4>
+                    <p>جبران هزینه فیزیوتراپی (PT)، کار درمانی (OT) و گفتار درمانی (ST).</p>
+                </div>
+
+                <div class="cover-list-item">
+                    <h4>اعمال مجاز سرپایی:</h4>
+                    <p>هزینه جراحی‌های مجاز سرپایی مانند شکستگی و دررفتگی، کج‌گیری، ختنه، بخیه، کرایوتراپی، اکسیزیون لیپوم، بیوپسی، تخلیه کیست و لیزر درمانی.</p>
+                </div>
+
+                <div class="cover-list-item">
+                    <h4>خدمات آزمایشات تشخیصی پزشکی:</h4>
+                    <p>جبران هزینه‌های خدمات آزمایشات تشخیصی - پزشکی شامل پاتولوژی، ژنتیک پزشکی و تست آلرژیک (به جز جکاب و طب کار).</p>
+                </div>
+                
+                <div class="cover-list-item">
+                    <h4>رفع عیوب انکساری چشم:</h4>
+                    <p>جبران هزینه‌های جراحی مربوط به رفع عیوب انکساری دو چشم در مواردی که به تشخیص پزشک معتمد بیمه گر درجه نزدیک بینی، آستیگمات یا جمع قدر مطلق نقص بینایی هر چشم ۳ دیوپتر یا بیشتر باشد.</p>
+                </div>
+
+                <div class="cover-list-item">
+                    <h4>غربالگری جنین:</h4>
+                    <p>جبران هزینه تست‌های غربالگری جنین شامل مارکرهای جنینی و آزمایشات ژنتیک جنین.</p>
+                </div>
+
+                <div class="cover-list-item">
+                    <h4>ویزیت و دارو:</h4>
+                    <p>جبران هزینه‌های ویزیت، دارو (براساس فهرست داروهای مجاز کشور، صرفا مازاد بر سهم بیمه گر اول) و خدمات اورژانس (غیربستری).</p>
+                </div>
+
+                <div class="cover-list-item">
+                    <h4>دندانپزشکی:</h4>
+                    <p>جبران هزینه‌های سرپایی یا بستری خدمات دندانپزشکی و جراحی لثه (به جز ایمپلنت، ارتودنسی و دندان مصنوعی).</p>
+                </div>
+
+                <div class="cover-list-item">
+                    <h4>درمان نازایی و ناباروری:</h4>
+                    <p>هزینه درمان نازایی و ناباروری شامل اعمال جراحی مرتبط GIFT، ZIFT، IUI، میکرو اینجکشن و IVF.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features and Advantages Section -->
+        <section class="feature-grid-section">
+            <h2>مزایای بیمه تکمیلی انفرادی و خانواده سامان</h2>
+            <p class="main-desc">بیمه تکمیلی انفرادی سامان یکی از بهترین راهکارها برای پوشش هزینه‌های درمانی است که می‌تواند تا حد زیادی بار مالی ناشی از بیماری‌ها و حوادث را کاهش دهد. این بیمه به شما این امکان را می‌دهد که از خدمات درمانی متنوع و با کیفیت بهره‌مند شوید، بدون اینکه نگران هزینه‌های بالا باشید.</p>
+            
+            <div class="feature-card-container">
+                <div class="feature-row left-img">
+                    <div class="feature-img-box">
+                        <i class="fas fa-plus-square"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>پوشش گسترده درمانی</h3>
+                        <p>بیمه تکمیلی سامان تمامی هزینه‌های بستری، جراحی‌های درمانی، آزمایش‌های تخصصی و داروهای تجویزی را پوشش می‌دهد.</p>
+                    </div>
+                </div>
+
+                <div class="feature-row right-img">
+                    <div class="feature-img-box">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>پوشش خدمات سرپایی</h3>
+                        <p>علاوه بر پوشش‌های بستری، بیمه سامان هزینه‌های تشخیص و درمانی سرپایی بیمه شدگان مانند ویزیت پزشکان، آزمایش‌های تشخیصی و فیزیوتراپی را هم پوشش خواهد داد. این ویژگی برای کسانی که نیاز به درمان‌های مکرر دارند، بسیار مفید است.</p>
+                    </div>
+                </div>
+
+                <div class="feature-row left-img">
+                    <div class="feature-img-box">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>پوشش برای خانواده</h3>
+                        <p>بیمه سامان این امکان را فراهم می‌آورد که اعضای خانواده شما در یک طرح جامع تحت پوشش قرار بگیرند. این ویژگی برای خانواده‌ها که به‌دنبال مدیریت هزینه‌ها هستند، مفید است.</p>
+                    </div>
+                </div>
+
+                <div class="feature-row right-img">
+                    <div class="feature-img-box">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>شبکه گسترده بیمارستان‌ها و مراکز درمانی</h3>
+                        <p>بیمه سامان دارای یک شبکه وسیع طرف قرارداد با بیمارستان‌ها و مراکز درمانی معتبر است که به شما این امکان را می‌دهد که در هر نقطه‌ای از کشور از خدمات درمانی با کیفیت بهره‌مند شوید.</p>
+                    </div>
+                </div>
+
+                <div class="feature-row left-img">
+                    <div class="feature-img-box">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>قابلیت انتخاب طرح‌های مختلف</h3>
+                        <p>بیمه تکمیلی سامان طرح‌های مختلفی را ارائه می‌دهد. شما می‌توانید بسته به شرایط خود، از طرح‌هایی با پوشش‌های مختلف را خریداری کنید. این بیمه با تمامی ویژگی‌هایی که دارد، انتخابی مناسب برای کسانی است که به دنبال یک پشتوانه قوی برای تامین سلامت خود و خانواده‌شان هستند. با بیمه تکمیلی سامان، دیگر نگران هزینه‌های درمانی در مواقع ضروری نخواهید بود.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Conditions Section -->
+        <section class="feature-grid-section">
+            <h2>شرایط بیمه تکمیلی انفرادی و خانواده</h2>
+            <div class="feature-card-container">
+                <div class="feature-row left-img">
+                    <div class="feature-img-box">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>شرایط سنی و تمدید</h3>
+                        <ul style="list-style-type: disc; padding-right:20px; color:var(--text-light);">
+                            <li>بازه سنی ارائه پوشش جهت بیمه درمان تکمیلی سامان بصورت انفرادی ۱۸ تا ۷۰ سال و خانواده ۰ تا ۷۰ سال است. بدین معنی که افراد زیر ۱۸ سال که هنوز به سن قانونی نرسیده اند فقط می‌توانند از طریق سرپرست یا والدین خود تحت پوشش درمان تکمیلی خانواده قرار گیرند.</li>
+                            <li>در صورتی که بیمه نامه درمان خانواده (انفرادی) بیمه شده‌ای حداقل برای دو سال متوالی در شرکت بیمه سامان تمدید شده باشد به عنوان مشتری وفادار شناخته شده و می‌تواند تا پایان ۷۵ سالگی نزد شرکت بیمه سامان پوشش بیمه درمان تکمیلی خانواده (انفرادی) خود را تمدید نماید.</li>
+                            <li>در صورتی که بیمه شدگان این بیمه نامه فاقد سابقه پوشش متوالی (با وقفه کمتر از یک ماه) بیمه تکمیل درمان باشند، مشمول ۳ ماه دوره انتظار برای بیماری‌های مزمن و ۹ ماه دوره انتظار برای زایمان و جراحی های مرتبط با درمان نازایی و ناباروری خواهند شد.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exceptions Section -->
+        <section class="exceptions-section">
+            <h2>استثنائات بیمه تکمیلی انفرادی و خانواده سامان</h2>
+            <p class="desc">بیمه تکمیلی انفرادی سامان با وجود پوشش‌های متنوعی که ارائه می‌دهد، دارای برخی استثنائات هم است. این استثنائات شامل:</p>
+            
+            <div class="exceptions-grid">
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-ban"></i></div>
+                    <div class="exception-text">سقط جنین مکرر در موارد قانونی با تشخیص پزشک معالج</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-eye"></i></div>
+                    <div class="exception-text">عیوب مادرزادی</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-syringe"></i></div>
+                    <div class="exception-text">اعمال جراحی که به‌منظور زیبایی انجام می‌شود مگر اینکه ناشی از وقوع حادثه در مدت بیمه باشد.</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-ban"></i></div>
+                    <div class="exception-text">خودکشی و اعمال مجرمانه بیمه شده به تشخیص مراجع ذیصلاح</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-pills"></i></div>
+                    <div class="exception-text">عوارض مستقیم ناشی از مواد مخدر، روان‌گردان و مشروبات الکلی به تشخیص پزشک معالج</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-smoking-ban"></i></div>
+                    <div class="exception-text">ترک اعتیاد</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-skull"></i></div>
+                    <div class="exception-text">جنگ، شورش، اغتشاش، بلوا، اعتصاب، قیام، آشوب، فعل و انفعالات هسته‌ای، کودتا، اقدامات احتیاطی مقامات نظامی و انتظامی، عملیات خرابکارانه و بنا به تایید مراجع ذیصلاح</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-cloud-sun"></i></div>
+                    <div class="exception-text">حوادث طبیعی مانند سیل، زلزله و تلفنشان</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-file-invoice"></i></div>
+                    <div class="exception-text">هزینه‌های چکاپ گروهی و معاینات گروهی و طب کار</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-file-medical-alt"></i></div>
+                    <div class="exception-text">هزینه همراه بیماران بین ۱ تا ۷۰ سال مگر در موارد ضروری به تشخیص پزشک معالج و تایید پزشک معتمد بیمه‌گر</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-microscope"></i></div>
+                    <div class="exception-text">هزینه آندوسکوپی مگر در موارد ضروری به تشخیص پزشک معالج و تایید پزشک معتمد بیمه‌گر</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-brush"></i></div>
+                    <div class="exception-text">لوازم بهداشتی و آرایشی</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-ban"></i></div>
+                    <div class="exception-text">هزینه‌های مربوط به معلولیت ذهنی و ازکارافتادگی کلی</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-cut"></i></div>
+                    <div class="exception-text">جراحی فک مگر آنکه به علت وجود تومور و یا وقوع حادثه تحت پوشش باشد</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-list"></i></div>
+                    <div class="exception-text">کلیه هزینه‌های چکاپ و واکسن، عقیم‌سازی، انجام آنکه جنبه درمانی داشته باشد، کلیه اعمال جراحی مربوط به چاقی همانند اسلیو معده، بای‌پس معده و ...</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-eye"></i></div>
+                    <div class="exception-text">رفع عیوب انکساری چشم در مواردی که به تشخیص پزشک معتمد بیمه‌گر درجه نزدیک‌بینی، دوربینی، آستیگمات یا جمع قدر مطلق نقص بینایی هر چشم کمتر از ۳ دیوپتر باشد</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-file-invoice"></i></div>
+                    <div class="exception-text">کلیه هزینه‌های پزشکی که در مراحل تحقیقات بوده و وزارت بهداشت، درمان و آموزش پزشکی تعرفه درمانی آنها را اعلام نکرده است</div>
+                </div>
+                <div class="exception-item">
+                    <div class="exception-icon"><i class="fas fa-user-slash"></i></div>
+                    <div class="exception-text">تعویض مفصل زانو</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Buy Section -->
+        <section class="buy-section">
+            <h2>هزینه بیمه تکمیلی انفرادی سامان ۱۴۰۵</h2>
+            <div class="buy-grid">
+                <div class="buy-image-wrapper">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <div class="buy-content">
+                    <h3>بررسی هزینه‌ها</h3>
+                    <p>هزینه بیمه تکمیلی انفرادی سامان ۱۴۰۵ بسته به میزان سقف پوشش‌ها در طرح انتخابی متفاوت است. بدیهی است هرچه پوشش‌های طرح انتخابی بالاتر باشد، حق بیمه تکمیلی افزایش می‌یابد. برای انتخاب بهترین طرح متناسب با نیازتان، تمامی گزینه‌ها را بررسی نمایید.</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 60px;">خرید بیمه تکمیلی خانواده</h2>
+            <div class="buy-grid">
+                <div class="buy-content">
+                    <p>بیمه تکمیلی سامان این امکان را فراهم می‌کند که تمامی اعضای خانواده، از جمله والدین و فرزندان، از خدمات درمانی گسترده‌ای بهره‌مند شوند. همچنین، شما می‌توانید لیست بیمه تکمیلی سامان را در این صفحه مشاهده کرده و از تمامی گزینه‌های موجود اطلاع پیدا کنید.</p>
+                    <p>با بررسی طرح‌های مختلف می‌توانید به‌راحتی و بر اساس بودجه و نیاز خود مناسب‌ترین انتخاب را داشته باشید. همچنین می‌توانید با تکمیل فرم مشاوره رایگان، به‌راحتی از متخصصین بیمه سامان مشاوره بگیرید تا به شما در انتخاب بهترین طرح بیمه تکمیلی مناسب با شرایطتان کمک کنند.</p>
+                </div>
+                <div class="buy-image-wrapper">
+                    <i class="fas fa-user-md"></i>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>آتیه سازان امید زندگی</h4>
+                    <p>
+                        ارائه خدمات بیمه‌ای متنوع و با کیفیت به اشخاص حقیقی و حقوقی با رویکرد نوآورانه، ماموریت ما در راه رسیدن به آرمان و چشم‌انداز آتیه سازان امید زندگی است.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="#">انواع بیمه</a></li>
+                        <li><a href="#">انتقادات و نارضایتی‌ها</a></li>
+                        <li><a href="#">اخبار آتیه سازان</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>لینک‌های مفید</h4>
+                    <ul>
+                        <li><a href="#">مراکز درمانی طرف قرارداد</a></li>
+                        <li><a href="#">استعلام بیمه از بیمه مرکزی</a></li>
+                        <li><a href="#">فرصت‌های شغلی</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul style="font-size:0.9rem; color:#b0b0b0;">
+                        <li>📍 بندرعباس، حدفاصل قدس و مرادی، نبش رضوان چهار، ساختمان مشیر، طبقه 4</li>
+                        <li>📞 09177971462</li>
+                        <li>📧 as.m7.nazaribajgan@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© ۱۴۰۵ آتیه سازان امید زندگی ۲۷۹۷. تمامی حقوق محفوظ است.</div>
+                <div>
+                    <a href="#" style="color:#b0b0b0; margin-left:15px;">نقشه سایت</a>
+                    <a href="#" style="color:#b0b0b0;">حریم خصوصی</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
