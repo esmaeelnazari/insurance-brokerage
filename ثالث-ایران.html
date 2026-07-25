@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa-IR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بیمه اتومبیل و شخص ثالث | آتیه سازان امید زندگی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ===== RESET & BASE (از کد طلا) ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-color: #0D47A1;
+            --primary-light: #1976D2;
+            --primary-dark: #0A2F6E;
+            --secondary-color: #FF8F00;
+            --secondary-gold: #d4af37;
+            --text-color: #333333;
+            --bg-light: #F5F7FA;
+            --bg-white: #FFFFFF;
+            --border-color: #E0E0E0;
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.1);
+            
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-gray: #f3f4f6;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --max-width: 1200px;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+            line-height: 1.7;
+            direction: rtl;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background-color: var(--primary-light); }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-soft);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-text { font-size: 1.2rem; font-weight: 700; color: var(--primary-color); }
+        .logo-text span { color: var(--secondary-color); }
+        .nav { display: flex; gap: 25px; }
+        .nav a { font-size: 0.95rem; color: var(--text-color); transition: color 0.2s; }
+        .nav a:hover { color: var(--primary-color); }
+
+        /* ===== PAGE TITLE ===== */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
+        .page-header p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        /* ===== MAIN GRID ===== */
+        .main-grid {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            margin-bottom: 60px;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+            position: sticky;
+            top: 100px;
+        }
+        .sidebar h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--text-color);
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(13, 71, 161, 0.08);
+            color: var(--primary-color);
+            padding-right: 16px;
+        }
+
+        /* ===== CONTENT AREA ===== */
+        .content-area { flex: 1; }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            background: var(--bg-white);
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-soft);
+        }
+        .breadcrumb a:hover { color: var(--secondary-color); }
+        .breadcrumb span { color: var(--text-color); }
+
+        /* ===== HERO SECTION (ماشینی و جدولی) ===== */
+        .hero-section {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 30px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: #e2e8f0;
+            border-radius: var(--radius-sm);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        
+        .hero-image-wrapper i { font-size: 6rem; color: var(--primary-color); }
+        .hero-image-wrapper span { position: absolute; bottom: 20px; font-size: 0.8rem; color: var(--text-light); }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            border-right: 5px solid var(--secondary-gold);
+            padding-right: 15px;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-light);
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        /* ===== DOCUMENT SECTION ===== */
+        .document-section {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 30px;
+        }
+
+        .doc-header-title {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 12px 20px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+
+        .doc-block {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .doc-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .doc-block-title {
+            font-weight: 800;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .doc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 20px;
+        }
+        .doc-item {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+        .doc-number {
+            font-weight: 700;
+            color: var(--primary-color);
+            min-width: 25px;
+        }
+
+        /* ===== THIRD PARTY SECTION ===== */
+        .third-party-section {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 30px;
+        }
+
+        .tp-header {
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--secondary-gold);
+            padding-bottom: 10px;
+        }
+
+        .tp-block { margin-bottom: 25px; }
+        .tp-block:last-child { margin-bottom: 0; }
+
+        .tp-title {
+            font-weight: 800;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .tp-text {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            text-align: justify;
+        }
+
+        .tp-badge {
+            background: #d60000;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 3px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 40px 0 60px 0;
+        }
+        .cta-section h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-box {
+            background: var(--bg-white);
+            max-width: 900px; margin: 0 auto;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+        }
+        .cta-desc {
+            color: var(--text-light); margin-bottom: 30px; line-height: 1.8;
+        }
+        .cta-link {
+            display: inline-block;
+            background: var(--bg-gray);
+            padding: 15px 25px;
+            border-radius: var(--radius-sm);
+            transition: background 0.3s;
+        }
+        .cta-link:hover { background: #e5e7eb; }
+        .cta-link i {
+            font-size: 2rem; color: var(--primary-dark); display: block; margin-bottom: 5px;
+        }
+        .cta-link span { font-weight: 700; color: var(--text-dark); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #1A2332;
+            color: #b0b0b0;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-col p { font-size: 0.9rem; line-height: 1.8; color: #b0b0b0; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #b0b0b0; transition: all 0.2s; font-size: 0.9rem; }
+        .footer-col ul li a:hover { color: white; padding-right: 5px; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-title { border-right: none; padding-right: 0; }
+            .hero-content { align-items: center; }
+            .hero-desc { text-align: center; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            .main-grid { flex-direction: column; }
+            .sidebar { width: 100%; position: static; display: flex; flex-wrap: wrap; gap: 8px; padding: 15px; top: auto; }
+            .sidebar h3 { width: 100%; margin-bottom: 5px; }
+            .menu-item { flex: 1 1 45%; padding: 8px 12px; font-size: 0.85rem; }
+            .header-inner { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .nav { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <div class="logo-text">آتیه سازان <span>امید زندگی</span></div>
+            </div>
+            <nav class="nav" aria-label="منوی اصلی">
+                <a href="index.html">صفحه اصلی</a>
+                <a href="#contact">درباره ما</a>
+                <a href="#contact">تماس با ما</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="btn-primary">صدور آنلاین</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE TITLE -->
+    <section class="page-header">
+        <div class="container">
+            <h1>بیمه اتومبیل و شخص ثالث</h1>
+            <p>مدارک مورد نیاز و قوانین مرتبط با خسارت‌های اتومبیل</p>
+        </div>
+    </section>
+
+    <!-- MAIN (SIDEBAR + CONTENT) -->
+    <main class="container">
+        <div class="main-grid">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar" aria-label="دسته‌بندی بیمه‌ها">
+                <h3>دسته‌بندی‌ها</h3>
+                <a href="#" class="menu-item active">بیمه ثالث-ایران</a>
+            </aside>
+
+            <!-- CONTENT -->
+            <section class="content-area">
+
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="index.html">صفحه اصلی</a> / 
+                    <a href="بیمه اوتو مبیل.html">بیمه‌ها</a> / 
+                    <span>بیمه ثالث</span>
+                </div>
+
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <div class="hero-grid">
+                        <div class="hero-image-wrapper">
+                            <i class="fas fa-car-crash"></i>
+                            <span>[تصویر تصادف خودرو]</span>
+                        </div>
+                        <div class="hero-content">
+                            <h1 class="hero-title">بیمه ثالث</h1>
+                            <p class="hero-desc">
+                                به طور کلی گروه بیمه اتومبیل جبران کننده خسارت‌های ناشی از حوادث رانندگی از جمله تصادف، آتش‌سوزی و سرقت به اتومبیل مورد بیمه، سرنشینان آن و اشخاص ثالث می‌باشد. علاوه بر موارد فوق شکست شیشه اتومبیل، دفاع از حقوق بیمه‌گذار در مراجع دادگستری و مراجعه به مسئول خسارت، کاهش بهای اتومبیل در اثر تصادف، توقف اتومبیل خسارت دیده در مدت تعمیر نیز با دریافت حق‌بیمه اضافی قابل بیمه شدن می‌باشد.
+                            </p>
+                            <p class="hero-desc">
+                                خسارت‌هایی که در اثر حوادث اتومبیل متوجه اشخاص ثالث می‌شود به موجب بیمه نامه شخص ثالث مورد تامین قرار می‌گیرد. بیمه شخص ثالث جنبه اجباری دارد و تابع قانون و مقررات خاص خود می‌باشد. بنابراین این گروه بیمه را می‌توان به دو بیمه بدنه و بیمه شخص ثالث و سرنشین تقسیم کرد.
+                            </p>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Document List Section -->
+                <div class="document-section">
+                    <div class="doc-header-title">مدارک مورد نیاز خسارت اتومبیل</div>
+
+                    <!-- Block 1 -->
+                    <div class="doc-block">
+                        <div class="doc-block-title">مدارک مورد نیاز در خصوص اعلام خسارت ثالث بدون کروکی:</div>
+                        <ul class="doc-list">
+                            <li class="doc-item"><span class="doc-number">۱.</span> بیمه نامه معتبر طرفین حادثه</li>
+                            <li class="doc-item"><span class="doc-number">۲.</span> گواهینامه و کارت ملی طرفین حادثه</li>
+                            <li class="doc-item"><span class="doc-number">۳.</span> استاد مالکیت خودرو طرفین حادثه</li>
+                        </ul>
+                    </div>
+
+                    <!-- Block 2 -->
+                    <div class="doc-block">
+                        <div class="doc-block-title">مدارک مورد نیاز در خصوص اعلام خسارت ثالث با کروکی:</div>
+                        <ul class="doc-list">
+                            <li class="doc-item"><span class="doc-number">۱.</span> بیمه نامه معتبر طرفین حادثه</li>
+                            <li class="doc-item"><span class="doc-number">۲.</span> گواهینامه و کارت ملی طرفین حادثه</li>
+                            <li class="doc-item"><span class="doc-number">۳.</span> استاد مالکیت خودرو طرفین حادثه</li>
+                            <li class="doc-item"><span class="doc-number">۴.</span> گزارش پلیس با ارائه کروکی - بدون مراجعه به مقصر حادثه</li>
+                        </ul>
+                    </div>
+
+                    <!-- Block 3 -->
+                    <div class="doc-block">
+                        <div class="doc-block-title">مدارک مورد نیاز در خصوص اعلام خسارت بدنه :</div>
+                        <ul class="doc-list">
+                            <li class="doc-item"><span class="doc-number">۱.</span> بیمه نامه بدنه</li>
+                            <li class="doc-item"><span class="doc-number">۲.</span> استاد مالکیت خودرو</li>
+                            <li class="doc-item"><span class="doc-number">۳.</span> گواهینامه و کارت ملی راننده</li>
+                            <li class="doc-item"><span class="doc-number">۴.</span> مدارک شناسایی مالک خودرو</li>
+                            <li class="doc-item"><span class="doc-number">۵.</span> گزارش پلیس یا کروکی - در صورت نیاز</li>
+                        </ul>
+                    </div>
+
+                    <!-- Block 4 -->
+                    <div class="doc-block" style="border-bottom: none;">
+                        <div class="doc-block-title">مدارک مورد نیاز در خصوص اعلام خسارت بدنه (تکمیل):</div>
+                        <ul class="doc-list">
+                            <li class="doc-item"><span class="doc-number">۱.</span> گواهینامه مقصر حادثه</li>
+                            <li class="doc-item"><span class="doc-number">۲.</span> بیمه نامه مقصر</li>
+                            <li class="doc-item"><span class="doc-number">۳.</span> کارت خودرو مقصر</li>
+                            <li class="doc-item"><span class="doc-number">۴.</span> سند خودرو مقصر</li>
+                            <li class="doc-item"><span class="doc-number">۵.</span> کارت ملی طرفین حادثه</li>
+                            <li class="doc-item"><span class="doc-number">۶.</span> کروکی کادان، فنی</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Third Party Definitions Section -->
+                <div class="third-party-section">
+                    <div class="tp-header">• بیمه ثالث و سرنشین</div>
+
+                    <div class="tp-block">
+                        <span class="tp-title">شخص ثالث:</span>
+                        <p class="tp-text">
+                            کلیه زیاندیدگان ناشی از وسایل نقلیه موتوری زمینی (اعم از زیان جانی و مالی) خواه اشخاص حقیقی یا اشخاص حقوقی (شرکت‌ها) باشند <strong>شخص ثالث</strong> نامیده می شوند.
+                        </p>
+                    </div>
+
+                    <div class="tp-block">
+                        <span class="tp-title">خسارت مالی:</span>
+                        <p class="tp-text">
+                            عبارت است از خسارت‌های وارده به کلیه اموال منقول و غیر منقول متعلق (تحت مالکیت) <strong>شخص ثالث</strong>. هر زیاندیده‌ای که آسیب ببیند چه جانی و چه مالی <strong>شخص ثالث</strong> است به استثناء راننده مسئول حادثه که <strong>شخص ثالث</strong> محسوب نمی شود. به تعداد انواع اموال موجود ما باید کارشناس تربیت کنیم زیرا حوزه خسارت‌های مالی بسیار گسترده است.
+                        </p>
+                    </div>
+
+                    <div class="tp-block">
+                        <span class="tp-title">خسارت جانی:</span>
+                        <p class="tp-text">
+                            منحصراً مربوط به آسیب جانی و صدمات وارده به جسم آدمی است نه موجودات دیگر بلکه فقط انسان. خسارت جانی شامل : دیه جرح + دیه فوت + دیه نقص عضو + هزینه درمان می باشد.
+                        </p>
+                    </div>
+
+                    <div class="tp-block">
+                        <span class="tp-title">خسارت سرنشین:</span>
+                        <div class="tp-badge">بیمه نامه سرنشین مخصوص راننده است. (تبصره ۶ ماده ۱ قانون بیمه اجباری شخص ثالث)</div>
+                    </div>
+
+                    <div class="tp-block" style="margin-bottom:0;">
+                        <span class="tp-title">سرنشین کیست؟</span>
+                        <p class="tp-text">
+                            سرنشین فردی است که از لحظه سوار شدن تا پیاده شدن چنانچه بر اثر حوادث وسیله نقلیه آسیب ببیند طبق تعریف بیمه نامه، <strong>سرنشین</strong> تلقی می گردد.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="cta-section">
+                    <h2>نیاز به راهنمایی برای انتخاب بیمه دارید؟</h2>
+                    <div class="cta-box">
+                        <p class="cta-desc">
+                            با تکمیل فرم مشاوره، کارشناسان مجرب بیمه سامان در کوتاه‌ترین زمان با شما تماس خواهند گرفت و راهنمایی‌های لازم را برای انتخاب و خرید بیمه اتومبیل در اختیار شما قرار خواهند داد.
+                        </p>
+                        <a href="tel:09177971462" class="cta-link">
+                            <i class="fas fa-headset"></i>
+                            <span>درخواست مشاوره تخصصی</span>
+                        </a>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>آتیه سازان امید زندگی</h4>
+                    <p>
+                        ارائه خدمات بیمه‌ای متنوع و با کیفیت به اشخاص حقیقی و حقوقی با رویکرد نوآورانه، ماموریت ما در راه رسیدن به آرمان و چشم‌انداز آتیه سازان امید زندگی است.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="#">انواع بیمه</a></li>
+                        <li><a href="#">انتقادات و نارضایتی‌ها</a></li>
+                        <li><a href="#">اخبار آتیه سازان</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>لینک‌های مفید</h4>
+                    <ul>
+                        <li><a href="#">مراکز درمانی طرف قرارداد</a></li>
+                        <li><a href="#">استعلام بیمه از بیمه مرکزی</a></li>
+                        <li><a href="#">فرصت‌های شغلی</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul style="font-size:0.9rem; color:#b0b0b0;">
+                        <li>📍 بندرعباس، حدفاصل قدس و مرادی، نبش رضوان چهار، ساختمان مشیر، طبقه 4</li>
+                        <li>📞 09177971462</li>
+                        <li>📧 as.m7.nazaribajgan@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© ۱۴۰۵ آتیه سازان امید زندگی ۲۷۹۷. تمامی حقوق محفوظ است.</div>
+                <div>
+                    <a href="#" style="color:#b0b0b0; margin-left:15px;">نقشه سایت</a>
+                    <a href="#" style="color:#b0b0b0;">حریم خصوصی</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
